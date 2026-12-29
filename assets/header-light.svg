@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="210" viewBox="0 0 850 210" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Hilmi Can Ürlü — Software Developer</title>
+  <desc id="desc">Full-Stack Web Developer, AI/Machine Learning, and IoT &amp; Embedded Systems developer from Turkey.</desc>
+  <defs>
+    <linearGradient id="bg-light" x1="0" y1="0" x2="850" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <linearGradient id="name-grad-light" x1="0" y1="0" x2="260" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <radialGradient id="glow-blue-light" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(720 40) rotate(135) scale(290 210)">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-indigo-light" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(800 185) rotate(-145) scale(260 190)">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots-light" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#64748B" fill-opacity="0.22"/>
+    </pattern>
+    <linearGradient id="dot-fade-light" x1="500" y1="0" x2="850" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="dot-mask-light">
+      <rect x="500" y="1" width="349" height="208" rx="13" fill="url(#dot-fade-light)"/>
+    </mask>
+    <clipPath id="card-clip-light">
+      <rect x="0.5" y="0.5" width="849" height="209" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card-clip-light)">
+    <rect x="0.5" y="0.5" width="849" height="209" rx="14" fill="url(#bg-light)"/>
+    <rect x="0" y="0" width="850" height="210" fill="url(#glow-blue-light)"/>
+    <rect x="0" y="0" width="850" height="210" fill="url(#glow-indigo-light)"/>
+    <rect x="500" y="0" width="350" height="210" fill="url(#dots-light)" mask="url(#dot-mask-light)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="849" height="209" rx="14" stroke="#D0D7DE" stroke-width="1"/>
+
+  <!-- Status Pill -->
+  <g transform="translate(48, 36)">
+    <rect x="0" y="0" width="276" height="26" rx="13" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <circle cx="15" cy="13" r="3.5" fill="#16A34A"/>
+    <text x="27" y="16.5" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" letter-spacing="0.7">OPEN TO COLLABORATION &amp; OPPORTUNITIES</text>
+  </g>
+
+  <!-- Main Headline -->
+  <text x="48" y="109" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.6">
+    <tspan fill="#0F172A">Hi, I'm </tspan><tspan fill="url(#name-grad-light)">Hilmi Can Ürlü</tspan>
+  </text>
+
+  <!-- Role Subtitle -->
+  <text x="48" y="141" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" letter-spacing="0.1">
+    Full-Stack Web Developer  ·  AI / Machine Learning  ·  IoT &amp; Embedded Systems
+  </text>
+
+  <!-- Subtle Divider Accent -->
+  <rect x="48" y="156" width="44" height="2" rx="1" fill="url(#name-grad-light)" fill-opacity="0.85"/>
+
+  <!-- Bottom Tagline -->
+  <text x="48" y="178" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400">
+    Building scalable web applications, backend APIs, ML models &amp; intelligent automation from Turkey.
+  </text>
+</svg>
