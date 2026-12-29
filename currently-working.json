@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "title": "Mini LMS Backend API",
+      "repo": "Mini-LMS-Backend-API-Development-Project",
+      "description": "FastAPI, SQLAlchemy, JWT auth & Dockerized LMS backend",
+      "status": "ACTIVE",
+      "accent": "cyan",
+      "progress": 85
+    },
+    {
+      "title": "Real-Time IoT Monitoring",
+      "repo": "Real-time-IoT-Monitoring-with-Telegram-Alerts",
+      "description": "ESP32 telemetry, MQTT broker, Web UI & Telegram alerts",
+      "status": "MAINTAINED",
+      "accent": "emerald",
+      "progress": 92
+    },
+    {
+      "title": "ML Classification Pipelines",
+      "repo": "Breast_Cancer_Prediction_using_XGBoost",
+      "description": "XGBoost & comparative credit risk prediction models",
+      "status": "RESEARCH",
+      "accent": "indigo",
+      "progress": 80
+    }
+  ]
+}

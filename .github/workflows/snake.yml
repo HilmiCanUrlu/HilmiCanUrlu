@@ -1,8 +1,15 @@
-name: Generate Contribution Snake
+name: Generate Contribution Snake & Live Bento
 
 on:
   schedule:
     - cron: "0 0 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "currently-working.json"
+      - "scripts/generate_live_bento.py"
+      - ".github/workflows/snake.yml"
   workflow_dispatch:
 
 permissions:
@@ -13,6 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Generate GitHub Contributions Snake SVG
         uses: Platane/snk/svg-only@v3
         with:
@@ -21,7 +31,16 @@ jobs:
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
-      - name: Push Snake SVGs to output branch
+      - name: Generate Live Languages Wheel & Currently Working On SVGs
+        env:
+          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || github.token }}
+        run: |
+          python3 scripts/generate_live_bento.py \
+            --user "${{ github.repository_owner }}" \
+            --config currently-working.json \
+            --output-dir dist
+
+      - name: Push generated SVGs to output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output

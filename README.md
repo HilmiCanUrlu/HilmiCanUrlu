@@ -13,6 +13,12 @@
     <img alt="Focus Areas, Core Tech Stack & Profile Snapshot" src="./assets/bento-dark.svg" width="100%" />
   </picture>
 
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/live-bento-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/live-bento-light.svg" />
+    <img alt="Top GitHub Languages Wheel & Currently Working On" src="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/live-bento-dark.svg" width="100%" />
+  </picture>
+
   <br />
 
   <p align="center">
