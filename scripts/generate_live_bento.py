@@ -97,7 +97,7 @@ def fetch_repos(user: str, token: str | None) -> tuple[list[dict], str]:
                     and not r.get("fork")
                     and r.get("name", "").lower() != user.lower()
                 ]
-                return owned, "ALL REPOS"
+                return owned, "LIVE · ALL REPOS"
         except urllib.error.HTTPError as exc:
             if exc.code not in (401, 403, 404):
                 raise
@@ -128,7 +128,7 @@ def compute_languages(repos: list[dict], token: str | None) -> list[tuple[str, f
         try:
             lang_map = api_get_json(lang_url, token)
         except Exception as exc:
-            print(f"Warning: failed fetching languages for {repo.get('name')}: {exc}")
+            print("Warning: failed fetching languages for one repository (skipped).")
             continue
         if not isinstance(lang_map, dict) or not lang_map:
             continue
