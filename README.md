@@ -7,6 +7,12 @@
     </picture>
   </a>
 
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/bento-light.svg" />
+    <img alt="Focus Areas, Core Tech Stack & Profile Snapshot" src="./assets/bento-dark.svg" width="100%" />
+  </picture>
+
   <br />
 
   <p align="center">
@@ -23,77 +29,7 @@
       <img src="https://img.shields.io/badge/Email-hilmi.urlu07%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" />
     </a>
   </p>
-</div>
 
----
-
-### What I Build
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Full-Stack Web Engineering</strong><br />
-      Modern interfaces and web apps with TypeScript, JavaScript, React, PHP, and MySQL.
-    </td>
-    <td width="50%" valign="top">
-      <strong>AI / Machine Learning &amp; APIs</strong><br />
-      Predictive modeling with Python, XGBoost &amp; Scikit-learn, plus containerized FastAPI services.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>IoT &amp; Embedded Systems</strong><br />
-      Real-time ESP32 telemetry, MQTT pipelines, Telegram alerts, and robotics kinematics simulations.
-    </td>
-    <td width="50%" valign="top">
-      <strong>Corporate Web &amp; Automation</strong><br />
-      End-to-end client websites, booking/management panels, and custom business automation tools.
-    </td>
-  </tr>
-</table>
-
----
-
-### Tech Stack
-
-<table>
-  <tr>
-    <td width="210"><strong>Web &amp; Full-Stack</strong></td>
-    <td>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,react,php,html,css,bootstrap&theme=dark" />
-        <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=ts,js,react,php,html,css,bootstrap&theme=light" />
-        <img alt="Web and Full-Stack skills" src="https://skillicons.dev/icons?i=ts,js,react,php,html,css,bootstrap&theme=dark" height="36" />
-      </picture>
-    </td>
-  </tr>
-  <tr>
-    <td><strong>Backend, AI &amp; Embedded</strong></td>
-    <td>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python,fastapi,c,cs,arduino,sklearn&theme=dark" />
-        <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=python,fastapi,c,cs,arduino,sklearn&theme=light" />
-        <img alt="Backend, AI and Embedded skills" src="https://skillicons.dev/icons?i=python,fastapi,c,cs,arduino,sklearn&theme=dark" height="36" />
-      </picture>
-    </td>
-  </tr>
-  <tr>
-    <td><strong>Databases &amp; DevOps</strong></td>
-    <td>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=mysql,sqlite,docker,git,github,vscode&theme=dark" />
-        <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=mysql,sqlite,docker,git,github,vscode&theme=light" />
-        <img alt="Databases and DevOps skills" src="https://skillicons.dev/icons?i=mysql,sqlite,docker,git,github,vscode&theme=dark" height="36" />
-      </picture>
-    </td>
-  </tr>
-</table>
-
-<p><sub>Also working with: <strong>XGBoost</strong> · <strong>NumPy</strong> · <strong>SQLAlchemy</strong> · <strong>MQTT</strong> · <strong>ESP32</strong> · <strong>REST APIs</strong></sub></p>
-
----
-
-<div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/github-contribution-grid-snake-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/github-contribution-grid-snake.svg" />
