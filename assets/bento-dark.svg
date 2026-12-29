@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="850" height="324" viewBox="0 0 850 324" fill="none" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="328" viewBox="0 0 850 328" fill="none" role="img" aria-labelledby="title desc">
   <title id="title">Focus Areas, Core Tech Stack and Snapshot</title>
-  <desc id="desc">Two-column Bento grid highlighting engineering focus areas, core stack, location, and availability.</desc>
+  <desc id="desc">Two-column Bento grid highlighting engineering focus areas, core stack with brand icons, location, and availability.</desc>
   <style><![CDATA[
     @keyframes pulseRing {
       0% { transform: scale(1); opacity: 0.7; }
@@ -16,141 +16,253 @@
     }
   ]]></style>
   <defs>
-    <linearGradient id="card-bg-dark" x1="0" y1="0" x2="420" y2="324" gradientUnits="userSpaceOnUse">
+    <linearGradient id="card-bg-dark" x1="0" y1="0" x2="400" y2="328" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#0D1117"/>
       <stop offset="100%" stop-color="#111827"/>
     </linearGradient>
-    <linearGradient id="card-bg-tr-dark" x1="432" y1="0" x2="850" y2="202" gradientUnits="userSpaceOnUse">
+    <linearGradient id="card-bg-tr-dark" x1="412" y1="0" x2="850" y2="206" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#0D1117"/>
       <stop offset="100%" stop-color="#111827"/>
     </linearGradient>
-    <linearGradient id="card-bg-br-dark" x1="432" y1="218" x2="850" y2="324" gradientUnits="userSpaceOnUse">
+    <linearGradient id="card-bg-br-dark" x1="412" y1="222" x2="850" y2="328" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#0D1117"/>
       <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="glass-cyan-d" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="glass-indigo-d" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="glass-emerald-d" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="glass-amber-d" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0.06"/>
     </linearGradient>
   </defs>
 
   <!-- LEFT CARD: 01 · WHAT I BUILD -->
-  <rect x="0.5" y="0.5" width="416" height="323" rx="14" fill="url(#card-bg-dark)" stroke="#30363D" stroke-width="1"/>
-  <text x="24" y="30" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">01 · WHAT I BUILD</text>
-  <line x1="24" y1="42" x2="392" y2="42" stroke="#21262D" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="396" height="327" rx="14" fill="url(#card-bg-dark)" stroke="#30363D" stroke-width="1"/>
+  <text x="22" y="30" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">01 · WHAT I BUILD</text>
+  <line x1="22" y1="42" x2="374" y2="42" stroke="#21262D" stroke-width="1"/>
 
   <!-- Item 1: Full-Stack Web Engineering -->
-  <g transform="translate(24, 58)">
-    <rect x="0" y="0" width="34" height="34" rx="9" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1"/>
-    <path d="M13 12L9 17L13 22M21 12L25 17L21 22M18.5 10.5L15.5 23.5" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(22, 56)">
+    <rect x="0" y="0" width="38" height="38" rx="10" fill="url(#glass-cyan-d)" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="9" y="10" width="20" height="18" rx="3" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-width="1.35"/>
+    <line x1="9" y1="15" x2="29" y2="15" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.1"/>
+    <circle cx="12.2" cy="12.5" r="0.85" fill="#7DD3FC"/>
+    <circle cx="15" cy="12.5" r="0.85" fill="#7DD3FC"/>
+    <path d="M15.8 18.8L13.3 21.3L15.8 23.8M22.2 18.8L24.7 21.3L22.2 23.8M19.8 18.2L18.2 24.4" stroke="#E0F2FE" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="72" y="72" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Full-Stack Web Engineering</text>
-  <text x="72" y="90" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">TypeScript, JavaScript, React, PHP &amp; MySQL apps.</text>
-  <line x1="72" y1="110" x2="392" y2="110" stroke="#21262D" stroke-width="1"/>
+  <text x="74" y="71" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Full-Stack Web Engineering</text>
+  <text x="74" y="89" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8">TypeScript, JavaScript, React, PHP &amp; MySQL.</text>
+  <line x1="74" y1="110" x2="374" y2="110" stroke="#21262D" stroke-width="1"/>
 
   <!-- Item 2: AI / Machine Learning & APIs -->
-  <g transform="translate(24, 122)">
-    <rect x="0" y="0" width="34" height="34" rx="9" fill="#818CF8" fill-opacity="0.1" stroke="#818CF8" stroke-opacity="0.28" stroke-width="1"/>
-    <circle cx="11.5" cy="17" r="2.2" stroke="#818CF8" stroke-width="1.5"/>
-    <circle cx="22.5" cy="11.5" r="2.2" stroke="#818CF8" stroke-width="1.5"/>
-    <circle cx="22.5" cy="22.5" r="2.2" stroke="#818CF8" stroke-width="1.5"/>
-    <path d="M13.5 16L20.5 12.5M13.5 18L20.5 21.5M22.5 13.7V20.3" stroke="#818CF8" stroke-width="1.4" stroke-linecap="round"/>
+  <g transform="translate(22, 121)">
+    <rect x="0" y="0" width="38" height="38" rx="10" fill="url(#glass-indigo-d)" stroke="#818CF8" stroke-opacity="0.35" stroke-width="1"/>
+    <path d="M19 8.5L21 14.5L27 16.5L21 18.5L19 24.5L17 18.5L11 16.5L17 14.5Z" fill="#818CF8" fill-opacity="0.22" stroke="#C7D2FE" stroke-width="1.25" stroke-linejoin="round"/>
+    <circle cx="11.5" cy="25.5" r="1.9" fill="#818CF8" fill-opacity="0.35" stroke="#818CF8" stroke-width="1.2"/>
+    <circle cx="26.5" cy="25.5" r="1.9" fill="#818CF8" fill-opacity="0.35" stroke="#818CF8" stroke-width="1.2"/>
+    <path d="M13.2 24.7L17.4 22.8M24.8 24.7L20.6 22.8" stroke="#818CF8" stroke-opacity="0.8" stroke-width="1.15" stroke-linecap="round"/>
   </g>
-  <text x="72" y="136" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">AI / Machine Learning &amp; APIs</text>
-  <text x="72" y="154" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Python, XGBoost, Scikit-learn &amp; Dockerized FastAPI.</text>
-  <line x1="72" y1="174" x2="392" y2="174" stroke="#21262D" stroke-width="1"/>
+  <text x="74" y="136" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">AI / Machine Learning &amp; APIs</text>
+  <text x="74" y="154" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8">Python, XGBoost, Scikit-learn &amp; FastAPI.</text>
+  <line x1="74" y1="175" x2="374" y2="175" stroke="#21262D" stroke-width="1"/>
 
   <!-- Item 3: IoT & Embedded Systems -->
-  <g transform="translate(24, 186)">
-    <rect x="0" y="0" width="34" height="34" rx="9" fill="#34D399" fill-opacity="0.1" stroke="#34D399" stroke-opacity="0.28" stroke-width="1"/>
-    <rect x="12" y="12" width="10" height="10" rx="2" stroke="#34D399" stroke-width="1.5"/>
-    <path d="M14.5 9V12M19.5 9V12M14.5 22V25M19.5 22V25M9 14.5H12M9 19.5H12M22 14.5H25M22 19.5H25" stroke="#34D399" stroke-width="1.4" stroke-linecap="round"/>
+  <g transform="translate(22, 186)">
+    <rect x="0" y="0" width="38" height="38" rx="10" fill="url(#glass-emerald-d)" stroke="#34D399" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="13" y="15" width="12" height="11" rx="2.5" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-width="1.3"/>
+    <rect x="16.5" y="18.2" width="5" height="4.6" rx="1" fill="#A7F3D0"/>
+    <path d="M16 26V28.5M22 26V28.5M10.5 18.5H13M10.5 22.5H13M25 18.5H27.5M25 22.5H27.5" stroke="#34D399" stroke-width="1.25" stroke-linecap="round"/>
+    <path d="M14.5 12.2C17 10 21 10 23.5 12.2M12 9.5C15.9 6.2 22.1 6.2 26 9.5" stroke="#A7F3D0" stroke-width="1.25" stroke-linecap="round"/>
   </g>
-  <text x="72" y="200" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">IoT &amp; Embedded Systems</text>
-  <text x="72" y="218" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">ESP32 telemetry, MQTT, Telegram alerts &amp; robotics.</text>
-  <line x1="72" y1="238" x2="392" y2="238" stroke="#21262D" stroke-width="1"/>
+  <text x="74" y="201" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">IoT &amp; Embedded Systems</text>
+  <text x="74" y="219" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8">ESP32 telemetry, MQTT, Telegram &amp; robotics.</text>
+  <line x1="74" y1="240" x2="374" y2="240" stroke="#21262D" stroke-width="1"/>
 
   <!-- Item 4: Corporate Web & Automation -->
-  <g transform="translate(24, 250)">
-    <rect x="0" y="0" width="34" height="34" rx="9" fill="#FBBF24" fill-opacity="0.1" stroke="#FBBF24" stroke-opacity="0.28" stroke-width="1"/>
-    <rect x="9.5" y="10.5" width="15" height="13" rx="2" stroke="#FBBF24" stroke-width="1.5"/>
-    <path d="M9.5 15H24.5M14.5 15V23.5" stroke="#FBBF24" stroke-width="1.4" stroke-linecap="round"/>
+  <g transform="translate(22, 251)">
+    <rect x="0" y="0" width="38" height="38" rx="10" fill="url(#glass-amber-d)" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="9.5" y="10.5" width="8.5" height="7" rx="1.8" fill="#FBBF24" fill-opacity="0.22" stroke="#FBBF24" stroke-width="1.25"/>
+    <rect x="20" y="10.5" width="8.5" height="10" rx="1.8" fill="#FBBF24" fill-opacity="0.1" stroke="#FBBF24" stroke-width="1.25"/>
+    <rect x="9.5" y="19.5" width="8.5" height="8" rx="1.8" fill="#FBBF24" fill-opacity="0.1" stroke="#FBBF24" stroke-width="1.25"/>
+    <path d="M24.8 22L22.2 25.5H24.6L23.5 28.5L26.8 24.5H24.4Z" fill="#FDE68A" stroke="#FDE68A" stroke-width="0.4" stroke-linejoin="round"/>
   </g>
-  <text x="72" y="264" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Corporate Web &amp; Automation</text>
-  <text x="72" y="282" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Client platforms, booking systems &amp; admin panels.</text>
+  <text x="74" y="266" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Corporate Web &amp; Automation</text>
+  <text x="74" y="284" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8">Client platforms, booking &amp; admin panels.</text>
 
   <!-- TOP-RIGHT CARD: 02 · CORE STACK -->
-  <rect x="432.5" y="0.5" width="417" height="202" rx="14" fill="url(#card-bg-tr-dark)" stroke="#30363D" stroke-width="1"/>
-  <text x="456" y="30" fill="#818CF8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">02 · CORE STACK</text>
-  <line x1="456" y1="42" x2="825" y2="42" stroke="#21262D" stroke-width="1"/>
+  <rect x="412.5" y="0.5" width="437" height="206" rx="14" fill="url(#card-bg-tr-dark)" stroke="#30363D" stroke-width="1"/>
+  <text x="434" y="30" fill="#818CF8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">02 · CORE STACK</text>
+  <line x1="434" y1="42" x2="828" y2="42" stroke="#21262D" stroke-width="1"/>
 
   <!-- Row 1: WEB & FULL-STACK -->
-  <text x="456" y="60" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.8">WEB &amp; FULL-STACK</text>
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">
-    <rect x="456" y="67" width="78" height="24" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-    <text x="495" y="83" fill="#E6EDF3">TypeScript</text>
+  <text x="434" y="60" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.8">WEB &amp; FULL-STACK</text>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500">
+    <!-- TypeScript -->
+    <rect x="434" y="67" width="88" height="25" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(441, 73.5)">
+      <rect x="0" y="0" width="12" height="12" rx="2.2" fill="#3178C6"/>
+      <text x="6" y="9" fill="#FFFFFF" font-size="6.4" font-weight="800" text-anchor="middle" font-family="Arial, sans-serif">TS</text>
+    </g>
+    <text x="458" y="83.5" fill="#E6EDF3">TypeScript</text>
 
-    <rect x="541" y="67" width="74" height="24" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-    <text x="578" y="83" fill="#E6EDF3">JavaScript</text>
+    <!-- JavaScript -->
+    <rect x="528" y="67" width="84" height="25" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(535, 73.5)">
+      <rect x="0" y="0" width="12" height="12" rx="2.2" fill="#F7DF1E"/>
+      <text x="6.2" y="9.1" fill="#111827" font-size="6.5" font-weight="800" text-anchor="middle" font-family="Arial, sans-serif">JS</text>
+    </g>
+    <text x="552" y="83.5" fill="#E6EDF3">JavaScript</text>
 
-    <rect x="622" y="67" width="52" height="24" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-    <text x="648" y="83" fill="#E6EDF3">React</text>
+    <!-- React -->
+    <rect x="618" y="67" width="62" height="25" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(631, 79.5)">
+      <ellipse cx="0" cy="0" rx="5.5" ry="2.2" stroke="#61DAFB" stroke-width="1"/>
+      <ellipse cx="0" cy="0" rx="5.5" ry="2.2" stroke="#61DAFB" stroke-width="1" transform="rotate(60)"/>
+      <ellipse cx="0" cy="0" rx="5.5" ry="2.2" stroke="#61DAFB" stroke-width="1" transform="rotate(120)"/>
+      <circle cx="0" cy="0" r="1.2" fill="#61DAFB"/>
+    </g>
+    <text x="642" y="83.5" fill="#E6EDF3">React</text>
 
-    <rect x="681" y="67" width="44" height="24" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-    <text x="703" y="83" fill="#E6EDF3">PHP</text>
+    <!-- PHP -->
+    <rect x="686" y="67" width="54" height="25" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(693, 73.5)">
+      <ellipse cx="6" cy="6" rx="6" ry="4.2" fill="#777BB4"/>
+      <text x="6" y="7.8" fill="#FFFFFF" font-size="4.6" font-weight="800" text-anchor="middle" font-family="Arial, sans-serif">php</text>
+    </g>
+    <text x="710" y="83.5" fill="#E6EDF3">PHP</text>
 
-    <rect x="732" y="67" width="78" height="24" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-    <text x="771" y="83" fill="#E6EDF3">HTML &amp; CSS</text>
+    <!-- HTML/CSS -->
+    <rect x="746" y="67" width="82" height="25" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(753, 73.5)">
+      <path d="M5.5 2L2 6L5.5 10" stroke="#E34F26" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6.8 2L10.3 6L6.8 10" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="769" y="83.5" fill="#E6EDF3">HTML/CSS</text>
   </g>
 
   <!-- Row 2: AI, BACKEND & EMBEDDED -->
-  <text x="456" y="111" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.8">AI, BACKEND &amp; EMBEDDED</text>
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">
-    <rect x="456" y="118" width="56" height="24" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-    <text x="484" y="134" fill="#E6EDF3">Python</text>
+  <text x="434" y="112" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.8">AI, BACKEND &amp; EMBEDDED</text>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500">
+    <!-- Python -->
+    <rect x="434" y="119" width="66" height="25" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(441, 125.5)">
+      <path d="M6 1C3.2 1 3.4 2.2 3.4 2.2V3.8H6.1V4.4H2.3C2.3 4.4 0.5 4.2 0.5 6.8C0.5 9.4 2.1 9.3 2.1 9.3H3V8C3 8 2.9 6.4 4.6 6.4H7.2C7.2 6.4 8.6 6.4 8.6 5V2.5C8.6 2.5 8.8 1 6 1ZM4.6 1.9C4.9 1.9 5.1 2.1 5.1 2.4C5.1 2.7 4.9 2.9 4.6 2.9C4.3 2.9 4.1 2.7 4.1 2.4C4.1 2.1 4.3 1.9 4.6 1.9Z" fill="#3776AB"/>
+      <path d="M6 11.4C8.8 11.4 8.6 10.2 8.6 10.2V8.6H5.9V8H9.7C9.7 8 11.5 8.2 11.5 5.6C11.5 3 9.9 3.1 9.9 3.1H9V4.4C9 4.4 9.1 6 7.4 6H4.8C4.8 6 3.4 6 3.4 7.4V9.9C3.4 9.9 3.2 11.4 6 11.4ZM7.4 10.5C7.1 10.5 6.9 10.3 6.9 10C6.9 9.7 7.1 9.5 7.4 9.5C7.7 9.5 7.9 9.7 7.9 10C7.9 10.3 7.7 10.5 7.4 10.5Z" fill="#FFD43B"/>
+    </g>
+    <text x="458" y="135.5" fill="#E6EDF3">Python</text>
 
-    <rect x="519" y="118" width="58" height="24" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-    <text x="548" y="134" fill="#E6EDF3">FastAPI</text>
+    <!-- FastAPI -->
+    <rect x="506" y="119" width="68" height="25" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(513, 125.5)">
+      <circle cx="6" cy="6" r="5.6" fill="#009688"/>
+      <path d="M6.4 2.4L3.6 6.6H5.8L5.3 9.6L8.4 5.4H6.1Z" fill="#FFFFFF"/>
+    </g>
+    <text x="530" y="135.5" fill="#E6EDF3">FastAPI</text>
 
-    <rect x="584" y="118" width="64" height="24" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-    <text x="616" y="134" fill="#E6EDF3">XGBoost</text>
+    <!-- XGBoost -->
+    <rect x="580" y="119" width="74" height="25" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(587, 125.5)">
+      <path d="M1.5 9.5L4.5 6.2L6.8 8L10.5 3" stroke="#F97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 3H10.5V5.5" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="604" y="135.5" fill="#E6EDF3">XGBoost</text>
 
-    <rect x="655" y="118" width="78" height="24" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-    <text x="694" y="134" fill="#E6EDF3">Scikit-learn</text>
+    <!-- Scikit-learn -->
+    <rect x="660" y="119" width="86" height="25" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(667, 125.5)">
+      <circle cx="4.5" cy="6" r="3.6" fill="#F7931E" fill-opacity="0.9"/>
+      <circle cx="7.7" cy="6" r="3.6" fill="#3499CD" fill-opacity="0.82"/>
+    </g>
+    <text x="684" y="135.5" fill="#E6EDF3">Scikit-learn</text>
 
-    <rect x="740" y="118" width="70" height="24" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-    <text x="775" y="134" fill="#E6EDF3">ESP32 · C</text>
+    <!-- ESP32 · C -->
+    <rect x="752" y="119" width="76" height="25" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(759, 125.5)">
+      <rect x="3" y="3" width="6" height="6" rx="1.2" fill="#34D399" fill-opacity="0.25" stroke="#34D399" stroke-width="1.1"/>
+      <path d="M4.8 1V3M7.2 1V3M4.8 9V11M7.2 9V11M1 4.8H3M1 7.2H3M9 4.8H11M9 7.2H11" stroke="#34D399" stroke-width="1" stroke-linecap="round"/>
+    </g>
+    <text x="776" y="135.5" fill="#E6EDF3">ESP32 · C</text>
   </g>
 
   <!-- Row 3: DATA, PROTOCOLS & DEVOPS -->
-  <text x="456" y="162" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.8">DATA, PROTOCOLS &amp; DEVOPS</text>
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">
-    <rect x="456" y="169" width="56" height="24" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-    <text x="484" y="185" fill="#E6EDF3">MySQL</text>
+  <text x="434" y="164" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.8">DATA, PROTOCOLS &amp; DEVOPS</text>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500">
+    <!-- MySQL -->
+    <rect x="434" y="171" width="68" height="25" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(441, 177.5)">
+      <ellipse cx="6" cy="2.8" rx="4.2" ry="1.8" stroke="#5AA9E6" stroke-width="1.15"/>
+      <path d="M1.8 2.8V6C1.8 7 3.7 7.8 6 7.8C8.3 7.8 10.2 7 10.2 6V2.8" stroke="#5AA9E6" stroke-width="1.15"/>
+      <path d="M1.8 6V9.2C1.8 10.2 3.7 11 6 11C8.3 11 10.2 10.2 10.2 9.2V6" stroke="#F59E0B" stroke-width="1.15"/>
+    </g>
+    <text x="458" y="187.5" fill="#E6EDF3">MySQL</text>
 
-    <rect x="519" y="169" width="54" height="24" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-    <text x="546" y="185" fill="#E6EDF3">SQLite</text>
+    <!-- SQLite -->
+    <rect x="508" y="171" width="66" height="25" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(515, 177.5)">
+      <rect x="1.6" y="1.4" width="8.8" height="9.2" rx="1.8" fill="#0F80CC" fill-opacity="0.24" stroke="#38BDF8" stroke-width="1.1"/>
+      <line x1="3.4" y1="4.4" x2="8.6" y2="4.4" stroke="#7DD3FC" stroke-width="1" stroke-linecap="round"/>
+      <line x1="3.4" y1="7.2" x2="7.2" y2="7.2" stroke="#7DD3FC" stroke-width="1" stroke-linecap="round"/>
+    </g>
+    <text x="532" y="187.5" fill="#E6EDF3">SQLite</text>
 
-    <rect x="580" y="169" width="58" height="24" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-    <text x="609" y="185" fill="#E6EDF3">Docker</text>
+    <!-- Docker -->
+    <rect x="580" y="171" width="70" height="25" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(587, 177.5)">
+      <rect x="1.5" y="4.2" width="2.1" height="2" rx="0.3" fill="#2496ED"/>
+      <rect x="4" y="4.2" width="2.1" height="2" rx="0.3" fill="#2496ED"/>
+      <rect x="6.5" y="4.2" width="2.1" height="2" rx="0.3" fill="#2496ED"/>
+      <rect x="4" y="1.8" width="2.1" height="2" rx="0.3" fill="#60A5FA"/>
+      <path d="M0.8 6.8H10.2C10.9 6.8 11.4 6.2 11.5 5.6C10.7 5.4 10.2 5.6 9.8 6C9.5 7.4 8.5 10.2 4.6 10.2C2 10.2 1 8.8 0.8 6.8Z" fill="#2496ED"/>
+    </g>
+    <text x="604" y="187.5" fill="#E6EDF3">Docker</text>
 
-    <rect x="645" y="169" width="52" height="24" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-    <text x="671" y="185" fill="#E6EDF3">MQTT</text>
+    <!-- MQTT -->
+    <rect x="656" y="171" width="64" height="25" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(663, 177.5)">
+      <circle cx="2.5" cy="9.5" r="1.3" fill="#C084FC"/>
+      <path d="M2.5 5.5C4.7 5.5 6.5 7.3 6.5 9.5M2.5 2C6.6 2 10 5.4 10 9.5" stroke="#A855F7" stroke-width="1.3" stroke-linecap="round"/>
+    </g>
+    <text x="680" y="187.5" fill="#E6EDF3">MQTT</text>
 
-    <rect x="704" y="169" width="82" height="24" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-    <text x="745" y="185" fill="#E6EDF3">Git &amp; GitHub</text>
+    <!-- Git & GitHub -->
+    <rect x="726" y="171" width="102" height="25" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(733, 177.5)">
+      <circle cx="3.2" cy="2.6" r="1.4" fill="#F05032"/>
+      <circle cx="3.2" cy="9.4" r="1.4" fill="#F05032"/>
+      <circle cx="8.8" cy="4.2" r="1.4" fill="#FB923C"/>
+      <path d="M3.2 4V8M3.2 7.5C3.2 6.2 8.8 7 8.8 5.6" stroke="#F05032" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <text x="750" y="187.5" fill="#E6EDF3">Git &amp; GitHub</text>
   </g>
 
   <!-- BOTTOM-RIGHT CARD: 03 · SNAPSHOT -->
-  <rect x="432.5" y="218.5" width="417" height="105" rx="14" fill="url(#card-bg-br-dark)" stroke="#30363D" stroke-width="1"/>
-  <text x="456" y="244" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">03 · SNAPSHOT</text>
-  <line x1="456" y1="255" x2="825" y2="255" stroke="#21262D" stroke-width="1"/>
+  <rect x="412.5" y="222.5" width="437" height="105" rx="14" fill="url(#card-bg-br-dark)" stroke="#30363D" stroke-width="1"/>
+  <text x="434" y="248" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">03 · SNAPSHOT</text>
+  <line x1="434" y1="259" x2="828" y2="259" stroke="#21262D" stroke-width="1"/>
 
-  <text x="456" y="276" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.8">BASED IN</text>
-  <text x="456" y="297" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Turkey  ·  UTC+3</text>
+  <text x="434" y="280" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.8">BASED IN</text>
+  <g transform="translate(434, 289)">
+    <path d="M6.2 0.8C3.5 0.8 1.4 2.9 1.4 5.5C1.4 9 6.2 13.6 6.2 13.6C6.2 13.6 11 9 11 5.5C11 2.9 8.9 0.8 6.2 0.8Z" fill="#38BDF8" fill-opacity="0.2" stroke="#38BDF8" stroke-width="1.2"/>
+    <circle cx="6.2" cy="5.4" r="1.8" fill="#7DD3FC"/>
+  </g>
+  <text x="452" y="301" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Turkey  ·  UTC+3</text>
 
-  <line x1="632" y1="265" x2="632" y2="308" stroke="#21262D" stroke-width="1"/>
+  <line x1="622" y1="269" x2="622" y2="312" stroke="#21262D" stroke-width="1"/>
 
-  <text x="650" y="276" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.8">AVAILABILITY</text>
-  <g transform="translate(656, 292.5)">
+  <text x="642" y="280" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.8">AVAILABILITY</text>
+  <g transform="translate(648, 296.5)">
     <circle class="pulse-ring" cx="0" cy="0" r="3.5" fill="none" stroke="#3FB950" stroke-width="1.3"/>
     <circle cx="0" cy="0" r="3.5" fill="#3FB950"/>
   </g>
-  <text x="670" y="297" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Open for Projects</text>
+  <text x="662" y="301" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Open for Projects</text>
 </svg>

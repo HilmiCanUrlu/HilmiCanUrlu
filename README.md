@@ -17,16 +17,32 @@
 
   <p align="center">
     <a href="https://www.hilmicanurlu.com.tr" target="_blank">
-      <img src="https://img.shields.io/badge/Portfolio-hilmicanurlu.com.tr-0F172A?style=flat-square&logo=googlechrome&logoColor=white" alt="Portfolio" />
-    </a>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-portfolio-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/btn-portfolio-light.svg" />
+        <img alt="Portfolio — hilmicanurlu.com.tr" src="./assets/btn-portfolio-dark.svg" width="196" />
+      </picture>
+    </a>&nbsp;&nbsp;
     <a href="https://www.linkedin.com/in/hilmi-can-%C3%BCrl%C3%BC-307ba630a/" target="_blank">
-      <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" />
-    </a>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg" />
+        <img alt="LinkedIn — Connect with me" src="./assets/btn-linkedin-dark.svg" width="196" />
+      </picture>
+    </a>&nbsp;&nbsp;
     <a href="https://x.com/UrluCan" target="_blank">
-      <img src="https://img.shields.io/badge/X-@UrluCan-111827?style=flat-square&logo=x&logoColor=white" alt="X" />
-    </a>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-x-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/btn-x-light.svg" />
+        <img alt="X (Twitter) — @UrluCan" src="./assets/btn-x-dark.svg" width="196" />
+      </picture>
+    </a>&nbsp;&nbsp;
     <a href="mailto:hilmi.urlu07@gmail.com">
-      <img src="https://img.shields.io/badge/Email-hilmi.urlu07%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/btn-email-light.svg" />
+        <img alt="Email — hilmi.urlu07@gmail.com" src="./assets/btn-email-dark.svg" width="196" />
+      </picture>
     </a>
   </p>
 
