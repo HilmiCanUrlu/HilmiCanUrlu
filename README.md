@@ -9,7 +9,7 @@
 
   <p align="center">
     <strong>Software Developer from Turkey</strong> building machine learning pipelines, ESP32/MQTT IoT systems, containerized FastAPI backends, and full-stack web applications.<br />
-    Currently working on <a href="https://github.com/HilmiCanUrlu/Mini-LMS-Backend-API-Development-Project">Mini LMS Backend API</a>, <a href="https://github.com/HilmiCanUrlu/Real-time-IoT-Monitoring-with-Telegram-Alerts">Real-Time IoT Monitoring</a>, and applied ML models — open to engineering roles &amp; collaborations.
+    
   </p>
 
   <picture>
