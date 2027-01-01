@@ -3,9 +3,14 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" />
-      <img alt="Hilmi Can Ürlü — Full-Stack Web Developer, AI/ML & IoT" src="./assets/header-dark.svg" width="100%" />
+      <img alt="Hilmi Can Ürlü — AI/ML, IoT & Embedded Systems, Full-Stack Web Developer" src="./assets/header-dark.svg" width="100%" />
     </picture>
   </a>
+
+  <p align="center">
+    <strong>Software Developer from Turkey</strong> building machine learning pipelines, ESP32/MQTT IoT systems, containerized FastAPI backends, and full-stack web applications.<br />
+    Currently working on <a href="https://github.com/HilmiCanUrlu/Mini-LMS-Backend-API-Development-Project">Mini LMS Backend API</a>, <a href="https://github.com/HilmiCanUrlu/Real-time-IoT-Monitoring-with-Telegram-Alerts">Real-Time IoT Monitoring</a>, and applied ML models — open to engineering roles &amp; collaborations.
+  </p>
 
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dark.svg" />
@@ -16,7 +21,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/live-bento-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/live-bento-light.svg" />
-    <img alt="Top GitHub Languages Wheel & Currently Working On" src="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/live-bento-dark.svg" width="100%" />
+    <img alt="Top GitHub Languages Wheel, Waffle Matrix & Currently Working On" src="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/live-bento-dark.svg" width="100%" />
   </picture>
 
   <br />

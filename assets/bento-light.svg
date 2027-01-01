@@ -6,12 +6,24 @@
       0% { transform: scale(1); opacity: 0.7; }
       75%, 100% { transform: scale(2.4); opacity: 0; }
     }
+    @keyframes cardSweep {
+      0% { transform: translateX(-140px); opacity: 0; }
+      10% { opacity: 1; }
+      42% { transform: translateX(460px); opacity: 0.9; }
+      52%, 100% { transform: translateX(460px); opacity: 0; }
+    }
     .pulse-ring {
       animation: pulseRing 2.6s ease-out infinite;
     }
+    .card-sweep {
+      animation: cardSweep 8s ease-in-out infinite;
+    }
     @media (prefers-reduced-motion: reduce) {
-      .pulse-ring {
+      .pulse-ring, .card-sweep {
         animation: none !important;
+      }
+      .card-sweep {
+        opacity: 0 !important;
       }
     }
   ]]></style>
@@ -44,12 +56,33 @@
       <stop offset="0%" stop-color="#D97706" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#D97706" stop-opacity="0.04"/>
     </linearGradient>
+    <linearGradient id="bsweep-blue-l" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#2563EB" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bsweep-indigo-l" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#4F46E5" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bsweep-em-l" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#059669" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip-c1-l"><rect x="22" y="40.5" width="352" height="3"/></clipPath>
+    <clipPath id="clip-c2-l"><rect x="434" y="40.5" width="394" height="3"/></clipPath>
+    <clipPath id="clip-c3-l"><rect x="434" y="257.5" width="394" height="3"/></clipPath>
   </defs>
 
   <!-- LEFT CARD: 01 · WHAT I BUILD -->
   <rect x="0.5" y="0.5" width="396" height="327" rx="14" fill="url(#card-bg-light)" stroke="#D0D7DE" stroke-width="1"/>
   <text x="22" y="30" fill="#2563EB" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">01 · WHAT I BUILD</text>
   <line x1="22" y1="42" x2="374" y2="42" stroke="#E2E8F0" stroke-width="1"/>
+  <g clip-path="url(#clip-c1-l)">
+    <rect class="card-sweep" x="22" y="41" width="120" height="2" fill="url(#bsweep-blue-l)"/>
+  </g>
 
   <!-- Item 1: Full-Stack Web Engineering -->
   <g transform="translate(22, 56)">
@@ -103,6 +136,9 @@
   <rect x="412.5" y="0.5" width="437" height="206" rx="14" fill="url(#card-bg-tr-light)" stroke="#D0D7DE" stroke-width="1"/>
   <text x="434" y="30" fill="#4F46E5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">02 · CORE STACK</text>
   <line x1="434" y1="42" x2="828" y2="42" stroke="#E2E8F0" stroke-width="1"/>
+  <g clip-path="url(#clip-c2-l)">
+    <rect class="card-sweep" x="434" y="41" width="120" height="2" fill="url(#bsweep-indigo-l)" style="animation-delay:0.7s"/>
+  </g>
 
   <!-- Row 1: WEB & FULL-STACK -->
   <text x="434" y="60" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.8">WEB &amp; FULL-STACK</text>
@@ -226,6 +262,9 @@
   <rect x="412.5" y="222.5" width="437" height="105" rx="14" fill="url(#card-bg-br-light)" stroke="#D0D7DE" stroke-width="1"/>
   <text x="434" y="248" fill="#059669" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">03 · SNAPSHOT</text>
   <line x1="434" y1="259" x2="828" y2="259" stroke="#E2E8F0" stroke-width="1"/>
+  <g clip-path="url(#clip-c3-l)">
+    <rect class="card-sweep" x="434" y="258" width="120" height="2" fill="url(#bsweep-em-l)" style="animation-delay:1.4s"/>
+  </g>
 
   <text x="434" y="280" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.8">BASED IN</text>
   <g transform="translate(434, 289)">

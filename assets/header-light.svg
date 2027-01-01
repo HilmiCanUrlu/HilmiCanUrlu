@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="850" height="210" viewBox="0 0 850 210" fill="none" role="img" aria-labelledby="title desc">
   <title id="title">Hilmi Can Ürlü — Software Developer</title>
-  <desc id="desc">Full-Stack Web Developer, AI/Machine Learning, and IoT &amp; Embedded Systems developer from Turkey.</desc>
+  <desc id="desc">AI / Machine Learning, IoT &amp; Embedded Systems, and Full-Stack Web Developer from Turkey.</desc>
   <style><![CDATA[
     @keyframes pulseRing {
       0% { transform: scale(1); opacity: 0.7; }
@@ -14,6 +14,12 @@
       0% { opacity: 0.7; }
       100% { opacity: 1; }
     }
+    @keyframes radarSweep {
+      0% { transform: translateX(-110px); opacity: 0; }
+      10% { opacity: 1; }
+      45% { transform: translateX(460px); opacity: 0.9; }
+      55%, 100% { transform: translateX(460px); opacity: 0; }
+    }
     .pulse-ring {
       animation: pulseRing 2.6s ease-out infinite;
     }
@@ -26,9 +32,15 @@
     .accent-bar {
       animation: accentShimmer 4s ease-in-out infinite alternate;
     }
+    .sweep-beam {
+      animation: radarSweep 7.5s ease-in-out infinite;
+    }
     @media (prefers-reduced-motion: reduce) {
-      .pulse-ring, .glow-a, .glow-b, .accent-bar {
+      .pulse-ring, .glow-a, .glow-b, .accent-bar, .sweep-beam {
         animation: none !important;
+      }
+      .sweep-beam {
+        opacity: 0 !important;
       }
     }
   ]]></style>
@@ -41,6 +53,11 @@
       <stop offset="0%" stop-color="#2563EB"/>
       <stop offset="100%" stop-color="#4F46E5"/>
     </linearGradient>
+    <linearGradient id="sweep-grad-light" x1="0" y1="0" x2="96" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#2563EB" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </linearGradient>
     <radialGradient id="glow-blue-light" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(720 40) rotate(135) scale(290 210)">
       <stop offset="0%" stop-color="#2563EB" stop-opacity="0.1"/>
       <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
@@ -50,7 +67,7 @@
       <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
     </radialGradient>
     <pattern id="dots-light" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.1" fill="#64748B" fill-opacity="0.22"/>
+      <circle cx="2" cy="2" r="1.1" fill="#64748B" fill-opacity="0.24"/>
     </pattern>
     <linearGradient id="dot-fade-light" x1="500" y1="0" x2="850" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
@@ -63,6 +80,9 @@
     <clipPath id="card-clip-light">
       <rect x="0.5" y="0.5" width="849" height="209" rx="14"/>
     </clipPath>
+    <clipPath id="sweep-clip-light">
+      <rect x="490" y="1" width="359" height="208" rx="13"/>
+    </clipPath>
   </defs>
 
   <g clip-path="url(#card-clip-light)">
@@ -70,6 +90,10 @@
     <rect class="glow-a" x="0" y="0" width="850" height="210" fill="url(#glow-blue-light)"/>
     <rect class="glow-b" x="0" y="0" width="850" height="210" fill="url(#glow-indigo-light)"/>
     <rect x="500" y="0" width="350" height="210" fill="url(#dots-light)" mask="url(#dot-mask-light)"/>
+    <!-- Radar sweep beam across right dot-grid -->
+    <g clip-path="url(#sweep-clip-light)">
+      <rect class="sweep-beam" x="490" y="0" width="96" height="210" fill="url(#sweep-grad-light)"/>
+    </g>
     <!-- Subtle concentric geometric arcs -->
     <g fill="none">
       <circle cx="775" cy="105" r="58" stroke="#2563EB" stroke-opacity="0.12" stroke-width="1"/>
@@ -96,7 +120,7 @@
 
   <!-- Role Subtitle -->
   <text x="48" y="141" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" letter-spacing="0.1">
-    Full-Stack Web Developer  ·  AI / Machine Learning  ·  IoT &amp; Embedded Systems
+    AI / Machine Learning  ·  IoT &amp; Embedded Systems  ·  Full-Stack Web Developer
   </text>
 
   <!-- Subtle Divider Accent -->
@@ -104,6 +128,6 @@
 
   <!-- Bottom Tagline -->
   <text x="48" y="178" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400">
-    Building scalable web applications, backend APIs, ML models &amp; intelligent automation from Turkey.
+    Building ML pipelines, ESP32/MQTT IoT systems, backend APIs &amp; scalable web apps from Turkey.
   </text>
 </svg>
