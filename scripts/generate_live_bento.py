@@ -18,6 +18,7 @@ import html
 import json
 import math
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -1255,6 +1256,111 @@ def build_cwo_companion_svg(
 '''
 
 
+def theme_and_wrap_snake_svg(raw_svg: str, theme: str) -> str:
+    """Re-theme Platane/snk SVG variables and frame inside an 850x236 Bento Studio 05 card."""
+    if 'id="bento-snake-frame"' in raw_svg:
+        return raw_svg
+
+    is_dark = theme == "dark"
+    vb_match = re.search(r'viewBox="([^"]+)"', raw_svg)
+    inner_vb = html.escape(vb_match.group(1), quote=True) if vb_match else "-16 -32 880 192"
+
+    style_match = re.search(r"<style[^>]*>(.*?)</style>", raw_svg, re.DOTALL)
+    if not style_match:
+        raise ValueError("Snake SVG is missing a <style> block.")
+    snake_css = style_match.group(1)
+
+    if is_dark:
+        new_root = (
+            ":root{--cb:#30363D80;--cs:#38BDF8;--ce:#161B22;"
+            "--c0:#161B22;--c1:#172554;--c2:#1E3A8A;--c3:#4F46E5;--c4:#818CF8}"
+        )
+        card_s0, card_s1 = "#0D1117", "#111827"
+        border, divider = "#30363D", "#21262D"
+        h_col, muted = "#818CF8", "#8B949E"
+        live_dot = "#3FB950"
+        sweep_op = "0.85"
+    else:
+        new_root = (
+            ":root{--cb:#CBD5E188;--cs:#0284C7;--ce:#E2E8F0;"
+            "--c0:#E2E8F0;--c1:#DBEAFE;--c2:#93C5FD;--c3:#4F46E5;--c4:#312E81}"
+        )
+        card_s0, card_s1 = "#FFFFFF", "#F8FAFC"
+        border, divider = "#D0D7DE", "#E2E8F0"
+        h_col, muted = "#4F46E5", "#64748B"
+        live_dot = "#16A34A"
+        sweep_op = "0.55"
+
+    snake_css, replaced = re.subn(r":root\{[^}]+\}", new_root, snake_css, count=1)
+    if replaced != 1:
+        raise ValueError("Snake SVG CSS is missing a :root{...} variable block.")
+
+    inner_body = re.sub(r"^\s*<svg[^>]*>", "", raw_svg, count=1)
+    inner_body = re.sub(r"</svg>\s*$", "", inner_body, count=1)
+    inner_body = re.sub(r"<style[^>]*>.*?</style>", "", inner_body, flags=re.DOTALL)
+    inner_body = re.sub(r"<desc[^>]*>.*?</desc>", "", inner_body, flags=re.DOTALL)
+    inner_body = inner_body.strip()
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="850" height="236" viewBox="0 0 850 236" fill="none" role="img" aria-labelledby="title desc" id="bento-snake-frame">
+  <title id="title">Contribution Snake</title>
+  <desc id="desc">Live 365-day GitHub contribution graph animated snake in Bento Studio theme.</desc>
+  <style><![CDATA[
+    @keyframes snkPulseRing {{
+      0% {{ transform: scale(1); opacity: 0.7; }}
+      75%, 100% {{ transform: scale(2.4); opacity: 0; }}
+    }}
+    @keyframes snkSweep {{
+      0% {{ transform: translateX(-160px); opacity: 0; }}
+      10% {{ opacity: 1; }}
+      42% {{ transform: translateX(880px); opacity: 0.9; }}
+      52%, 100% {{ transform: translateX(880px); opacity: 0; }}
+    }}
+    .snk-pulse-ring {{ animation: snkPulseRing 2.6s ease-out infinite; }}
+    .snk-sweep {{ animation: snkSweep 8s ease-in-out infinite; }}
+    {snake_css}
+    @media (prefers-reduced-motion: reduce) {{
+      .snk-pulse-ring, .snk-sweep, .c, .s, .u {{
+        animation: none !important;
+      }}
+      .snk-sweep {{
+        opacity: 0 !important;
+      }}
+    }}
+  ]]></style>
+  <defs>
+    <linearGradient id="snk-bg-{theme}" x1="0" y1="0" x2="850" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{card_s0}"/>
+      <stop offset="100%" stop-color="{card_s1}"/>
+    </linearGradient>
+    <linearGradient id="snk-sweep-{theme}" x1="0" y1="0" x2="150" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{h_col}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{h_col}" stop-opacity="{sweep_op}"/>
+      <stop offset="100%" stop-color="{h_col}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip-snk-div-{theme}">
+      <rect x="24" y="40.5" width="802" height="3"/>
+    </clipPath>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="849" height="235" rx="14" fill="url(#snk-bg-{theme})" stroke="{border}" stroke-width="1"/>
+  <text x="24" y="30" fill="{h_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">05 · CONTRIBUTION SNAKE</text>
+  <g transform="translate(722, 26)">
+    <circle class="snk-pulse-ring" cx="0" cy="0" r="3" fill="none" stroke="{live_dot}" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="3" fill="{live_dot}"/>
+  </g>
+  <text x="731" y="29.5" fill="{muted}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" letter-spacing="0.6">LIVE · 365 DAYS</text>
+  <line x1="24" y1="42" x2="826" y2="42" stroke="{divider}" stroke-width="1"/>
+  <g clip-path="url(#clip-snk-div-{theme})">
+    <rect class="snk-sweep" x="24" y="41" width="150" height="2" fill="url(#snk-sweep-{theme})"/>
+  </g>
+
+  <svg x="9" y="42" width="832" height="181.5" viewBox="{inner_vb}">
+    {inner_body}
+  </svg>
+</svg>
+'''
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate Bento Studio live SVGs.")
     parser.add_argument("--user", default="HilmiCanUrlu", help="GitHub username")
@@ -1305,6 +1411,18 @@ def main() -> None:
         cwo_out = out_dir / f"cwo-companion-{theme}.svg"
         cwo_out.write_text(build_cwo_companion_svg(items, profile_data, langs, theme), encoding="utf-8")
         print(f"Wrote {cwo_out} ({cwo_out.stat().st_size} bytes)")
+
+    snake_targets = (
+        ("github-contribution-grid-snake-dark.svg", "dark"),
+        ("github-contribution-grid-snake.svg", "light"),
+    )
+    for filename, theme in snake_targets:
+        snake_path = out_dir / filename
+        if snake_path.exists():
+            raw_svg = snake_path.read_text(encoding="utf-8")
+            themed_svg = theme_and_wrap_snake_svg(raw_svg, theme)
+            snake_path.write_text(themed_svg, encoding="utf-8")
+            print(f"Themed {snake_path} ({snake_path.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":
