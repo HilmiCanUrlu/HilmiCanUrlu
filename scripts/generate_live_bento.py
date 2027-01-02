@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Generate dark/light live Bento SVGs with kinetic CSS animations:
-  - Left card  (04 · TOP LANGUAGES):
-      * Animated drawing Donut Gauge Wheel (cx=86, cy=148, r=46)
-      * 10x10 Pixel Waffle Matrix (1 square = 1%, staggered diagonal wave)
-      * Right-side legend with animated bar fill
-  - Right card (05 · CURRENTLY WORKING ON):
-      * 20 segmented LED blocks per project illuminating left-to-right
-  - Subtle header divider sweep shimmer on both cards
-Zero external dependencies (Python 3 standard library only).
+"""Generate dark/light live profile SVGs (zero external dependencies):
+  1. card-{dark,light}.svg:
+       Levitating holographic trading card with Base64-embedded GitHub avatar,
+       live GraphQL/REST stats, auto-computed LV, top 3 pinned repos, diagonal
+       foil sheen, and ~7s auto-flipping front <-> back faces.
+  2. live-bento-{dark,light}.svg:
+       - Left card  (02 · TOP LANGUAGES):
+           Animated drawing Donut Gauge Wheel + 10x10 Pixel Waffle Matrix
+           (1 square = 1%, staggered diagonal wave) + animated legend bars
+       - Right card (03 · CURRENTLY WORKING ON):
+           20 segmented LED blocks per project illuminating left-to-right
 """
 
 import argparse
+import base64
 import html
 import json
 import math
@@ -72,11 +75,37 @@ ACCENT_MAP_LIGHT = {
     "rose": ("#E11D48", "#BE123C"),
 }
 
+PIN_DISPLAY_NAMES = {
+    "Comparing-Machine-Learning-Models-for-Credit-Approval-Prediction": "Credit Approval ML",
+    "Robot-Arm-Simulation-and-Forward-Kinematics-Application": "Robot Arm Kinematics",
+    "Real-time-IoT-Monitoring-with-Telegram-Alerts": "Real-Time IoT Monitor",
+    "Breast_Cancer_Prediction_using_XGBoost": "Breast Cancer XGBoost",
+    "Mini-LMS-Backend-API-Development-Project": "Mini LMS Backend API",
+}
+
+FALLBACK_PINS = [
+    {
+        "name": "Comparing-Machine-Learning-Models-for-Credit-Approval-Prediction",
+        "description": "Comparative ML benchmark for credit risk prediction.",
+        "stargazerCount": 0,
+    },
+    {
+        "name": "Robot-Arm-Simulation-and-Forward-Kinematics-Application",
+        "description": "2-link robotic arm forward kinematics simulator.",
+        "stargazerCount": 1,
+    },
+    {
+        "name": "Real-time-IoT-Monitoring-with-Telegram-Alerts",
+        "description": "ESP32 telemetry with MQTT, web UI & Telegram alerts.",
+        "stargazerCount": 0,
+    },
+]
+
 
 def api_get_json(url: str, token: str | None) -> object:
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "profile-bento-generator/1.0",
+        "User-Agent": "profile-bento-generator/2.0",
         "X-GitHub-Api-Version": "2022-11-28",
     }
     if token:
@@ -86,8 +115,49 @@ def api_get_json(url: str, token: str | None) -> object:
         return json.loads(resp.read().decode("utf-8"))
 
 
+def api_graphql(query: str, variables: dict, token: str) -> dict:
+    body = json.dumps({"query": query, "variables": variables}).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=body,
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json",
+            "User-Agent": "profile-bento-generator/2.0",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def fetch_avatar_data_uri(avatar_url: str) -> str | None:
+    if not avatar_url:
+        return None
+    try:
+        req = urllib.request.Request(
+            avatar_url,
+            headers={"User-Agent": "profile-bento-generator/2.0"},
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            ctype = resp.headers.get("Content-Type", "image/jpeg").split(";")[0].strip().lower()
+            if ctype not in ("image/jpeg", "image/jpg", "image/png", "image/webp"):
+                ctype = "image/jpeg"
+            if ctype == "image/jpg":
+                ctype = "image/jpeg"
+            raw = resp.read()
+            if not raw or len(raw) > 150_000:
+                print(f"Info: skipped avatar embed (bytes={len(raw)}).")
+                return None
+            b64 = base64.b64encode(raw).decode("ascii")
+            return f"data:{ctype};base64,{b64}"
+    except Exception as exc:
+        print(f"Warning: failed fetching avatar ({exc}).")
+        return None
+
+
 def fetch_repos(user: str, token: str | None) -> tuple[list[dict], str]:
-    # Try /user/repos when a token is provided so a PAT with repo scope includes private repos.
     if token:
         try:
             data = api_get_json(
@@ -124,6 +194,98 @@ def fetch_repos(user: str, token: str | None) -> tuple[list[dict], str]:
     return owned, "LIVE · GITHUB"
 
 
+def fetch_profile_card_data(user: str, token: str | None, repos: list[dict]) -> dict:
+    # Default fallback state populated from REST repos when GraphQL is unavailable.
+    total_stars = sum(int(r.get("stargazer_count", r.get("stargazers_count", 0)) or 0) for r in repos)
+    data = {
+        "name": "Hilmi Can Ürlü",
+        "login": user,
+        "avatar_url": f"https://github.com/{user}.png?size=240",
+        "followers": 9,
+        "repos_count": max(1, len(repos)),
+        "stars": total_stars,
+        "contributions": 147,
+        "pins": list(FALLBACK_PINS),
+    }
+
+    if token:
+        gql = """
+        query($login: String!) {
+          user(login: $login) {
+            name
+            avatarUrl(size: 240)
+            followers { totalCount }
+            repositories(ownerAffiliations: OWNER, isFork: false, first: 100) {
+              totalCount
+              nodes { stargazerCount }
+            }
+            contributionsCollection {
+              contributionCalendar { totalContributions }
+            }
+            pinnedItems(first: 3, types: REPOSITORY) {
+              nodes {
+                ... on Repository {
+                  name
+                  description
+                  stargazerCount
+                }
+              }
+            }
+          }
+        }
+        """
+        try:
+            resp = api_graphql(gql, {"login": user}, token)
+            u = (resp.get("data") or {}).get("user")
+            if isinstance(u, dict):
+                data["name"] = u.get("name") or data["name"]
+                data["avatar_url"] = u.get("avatarUrl") or data["avatar_url"]
+                data["followers"] = int(((u.get("followers") or {}).get("totalCount")) or 0)
+                repo_info = u.get("repositories") or {}
+                data["repos_count"] = int(repo_info.get("totalCount") or data["repos_count"])
+                nodes = repo_info.get("nodes") or []
+                data["stars"] = sum(int(n.get("stargazerCount") or 0) for n in nodes if isinstance(n, dict))
+                cal = ((u.get("contributionsCollection") or {}).get("contributionCalendar") or {})
+                contribs = cal.get("totalContributions")
+                if isinstance(contribs, int) and contribs > 0:
+                    data["contributions"] = contribs
+                pins = ((u.get("pinnedItems") or {}).get("nodes") or [])
+                valid_pins = [p for p in pins if isinstance(p, dict) and p.get("name")]
+                if valid_pins:
+                    data["pins"] = valid_pins[:3]
+                print(
+                    f"GraphQL card stats: LV={max(1, data['contributions'] // 10)} "
+                    f"contribs={data['contributions']} stars={data['stars']} "
+                    f"repos={data['repos_count']} followers={data['followers']} pins={len(data['pins'])}"
+                )
+        except Exception as exc:
+            print(f"Info: GraphQL card query failed ({exc}), trying REST user endpoint.")
+            try:
+                u = api_get_json(f"https://api.github.com/users/{user}", token)
+                if isinstance(u, dict):
+                    data["name"] = u.get("name") or data["name"]
+                    data["avatar_url"] = u.get("avatar_url") or data["avatar_url"]
+                    data["followers"] = int(u.get("followers") or data["followers"])
+                    if not repos:
+                        data["repos_count"] = int(u.get("public_repos") or data["repos_count"])
+            except Exception as rest_exc:
+                print(f"Info: REST user fallback failed ({rest_exc}).")
+    else:
+        try:
+            u = api_get_json(f"https://api.github.com/users/{user}", None)
+            if isinstance(u, dict):
+                data["name"] = u.get("name") or data["name"]
+                data["avatar_url"] = u.get("avatar_url") or data["avatar_url"]
+                data["followers"] = int(u.get("followers") or data["followers"])
+                data["repos_count"] = int(u.get("public_repos") or data["repos_count"])
+        except Exception as exc:
+            print(f"Info: unauthenticated REST user fetch failed ({exc}).")
+
+    data["lv"] = max(1, int(data["contributions"]) // 10)
+    data["avatar_data_uri"] = fetch_avatar_data_uri(data["avatar_url"])
+    return data
+
+
 def compute_languages(repos: list[dict], token: str | None) -> list[tuple[str, float]]:
     weights: dict[str, float] = {}
     for repo in repos:
@@ -140,7 +302,6 @@ def compute_languages(repos: list[dict], token: str | None) -> list[tuple[str, f
         repo_total = sum(float(v) for v in lang_map.values() if isinstance(v, (int, float)) and v > 0)
         if repo_total <= 0:
             continue
-        # Per-repo normalized weighting prevents a single large static/WP repo from drowning others.
         for lang, raw_bytes in lang_map.items():
             if not isinstance(raw_bytes, (int, float)) or raw_bytes <= 0:
                 continue
@@ -161,7 +322,6 @@ def compute_languages(repos: list[dict], token: str | None) -> list[tuple[str, f
     if rest >= 0.5:
         top.append(("Other", rest))
 
-    # Re-normalize so displayed percentages sum cleanly to 100.0%.
     sum_top = sum(pct for _, pct in top)
     normalized = [(lang, round((pct / sum_top) * 100.0, 1)) for lang, pct in top]
     if normalized:
@@ -171,7 +331,6 @@ def compute_languages(repos: list[dict], token: str | None) -> list[tuple[str, f
 
 
 def apportion_100(langs: list[tuple[str, float]]) -> list[tuple[str, int]]:
-    """Hamilton largest-remainder apportionment so waffle squares sum strictly to 100."""
     positive = [(lang, max(0.0, pct)) for lang, pct in langs if pct > 0]
     if not positive:
         return []
@@ -180,7 +339,6 @@ def apportion_100(langs: list[tuple[str, float]]) -> list[tuple[str, int]]:
     quotas = [(lang, (pct / total) * 100.0) for lang, pct in positive]
     counts = {lang: int(math.floor(q)) for lang, q in quotas}
 
-    # Ensure every displayed positive language gets at least 1 square if feasible.
     if len(positive) <= 100:
         for lang, _ in quotas:
             if counts[lang] == 0:
@@ -196,7 +354,6 @@ def apportion_100(langs: list[tuple[str, float]]) -> list[tuple[str, int]]:
             diff -= 1
             idx += 1
     elif diff < 0:
-        # Remove from largest counts with smallest fractional remainders first.
         rem_asc = sorted(quotas, key=lambda item: (item[1] - math.floor(item[1]), -counts[item[0]]))
         idx = 0
         while diff < 0 and idx < 200:
@@ -216,7 +373,342 @@ def truncate(text: str, max_len: int) -> str:
     return text[: max_len - 1].rstrip() + "…"
 
 
-def build_svg(
+def pretty_pin_name(raw_name: str) -> str:
+    if raw_name in PIN_DISPLAY_NAMES:
+        return PIN_DISPLAY_NAMES[raw_name]
+    cleaned = raw_name.replace("-", " ").replace("_", " ").strip()
+    return truncate(cleaned, 24)
+
+
+def build_trading_card_svg(profile: dict, langs: list[tuple[str, float]], theme: str) -> str:
+    is_dark = theme == "dark"
+
+    if is_dark:
+        foil_stops = (
+            '<stop offset="0%" stop-color="#F7D774"/>'
+            '<stop offset="32%" stop-color="#C99124"/>'
+            '<stop offset="62%" stop-color="#FFF0B3"/>'
+            '<stop offset="100%" stop-color="#B87D14"/>'
+        )
+        bg_stops = (
+            '<stop offset="0%" stop-color="#1E1633"/>'
+            '<stop offset="50%" stop-color="#171A38"/>'
+            '<stop offset="100%" stop-color="#0E1428"/>'
+        )
+        holo_a, holo_b = "#6D28D9", "#0EA5E9"
+        holo_op = "0.18"
+        sheen_color = "#FFF8DC"
+        sheen_op = "0.18"
+        title_fg = "#F8FAFC"
+        sub_fg = "#94A3B8"
+        accent = "#F7D774"
+        accent_bg = "#F7D774"
+        accent_bop = "0.16"
+        accent_sop = "0.42"
+        row_div = "#312E59"
+        stat_bg = "#FFFFFF"
+        stat_bop = "0.06"
+        stat_stroke = "#FFFFFF"
+        stat_sop = "0.1"
+        pill_bg = "#1E293B"
+        pill_stroke = "#475569"
+        pill_fg = "#E2E8F0"
+        cta_bg = "#F8FAFC"
+        cta_fg = "#0F172A"
+        shadow_col = "#000000"
+        shadow_op_a, shadow_op_b = "0.42", "0.22"
+        av_border = "#F7D774"
+        av_bop = "0.45"
+        mono_bg = "#111827"
+    else:
+        foil_stops = (
+            '<stop offset="0%" stop-color="#CBD5E1"/>'
+            '<stop offset="30%" stop-color="#3B82F6"/>'
+            '<stop offset="62%" stop-color="#E0E7FF"/>'
+            '<stop offset="100%" stop-color="#6366F1"/>'
+        )
+        bg_stops = (
+            '<stop offset="0%" stop-color="#FFFFFF"/>'
+            '<stop offset="52%" stop-color="#F1F5FD"/>'
+            '<stop offset="100%" stop-color="#E8F0FE"/>'
+        )
+        holo_a, holo_b = "#60A5FA", "#818CF8"
+        holo_op = "0.14"
+        sheen_color = "#FFFFFF"
+        sheen_op = "0.52"
+        title_fg = "#0F172A"
+        sub_fg = "#475569"
+        accent = "#2563EB"
+        accent_bg = "#2563EB"
+        accent_bop = "0.1"
+        accent_sop = "0.28"
+        row_div = "#CBD5E1"
+        stat_bg = "#FFFFFF"
+        stat_bop = "0.78"
+        stat_stroke = "#CBD5E1"
+        stat_sop = "0.9"
+        pill_bg = "#FFFFFF"
+        pill_stroke = "#CBD5E1"
+        pill_fg = "#1E293B"
+        cta_bg = "#0F172A"
+        cta_fg = "#FFFFFF"
+        shadow_col = "#334155"
+        shadow_op_a, shadow_op_b = "0.24", "0.12"
+        av_border = "#93C5FD"
+        av_bop = "0.75"
+        mono_bg = "#DBEAFE"
+
+    esc_name = html.escape(truncate(str(profile.get("name", "Hilmi Can Ürlü")), 18), quote=True)
+    lv = int(profile.get("lv", 14))
+    followers = int(profile.get("followers", 0))
+    contribs = int(profile.get("contributions", 0))
+    stars = int(profile.get("stars", 0))
+    repos_count = int(profile.get("repos_count", 0))
+    login = html.escape(str(profile.get("login", "HilmiCanUrlu")), quote=True)
+
+    # Portrait image or fallback monogram
+    avatar_uri = profile.get("avatar_data_uri")
+    if avatar_uri:
+        portrait_xml = (
+            f'        <image href="{avatar_uri}" x="-122" y="44" width="244" height="154" '
+            f'preserveAspectRatio="xMidYMid slice" clip-path="url(#av-clip-{theme})"/>'
+        )
+    else:
+        portrait_xml = (
+            f'        <rect x="-122" y="44" width="244" height="154" rx="10" fill="{mono_bg}"/>\n'
+            f'        <text x="0" y="132" fill="{accent}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" '
+            f'font-size="44" font-weight="700" text-anchor="middle">HC</text>'
+        )
+
+    # Front face: 3 pinned repo "skill" rows
+    pin_rows_xml: list[str] = []
+    pins = (profile.get("pins") or FALLBACK_PINS)[:3]
+    for i, pin in enumerate(pins):
+        py = 240 + i * 47
+        pname = html.escape(pretty_pin_name(str(pin.get("name", "Project"))), quote=True)
+        pdesc = html.escape(truncate(str(pin.get("description") or "Engineering repository"), 34), quote=True)
+        pstars = int(pin.get("stargazerCount") or 0)
+        line_xml = (
+            f'        <line x1="-122" y1="{py + 39}" x2="122" y2="{py + 39}" stroke="{row_div}" stroke-width="0.9"/>\n'
+            if i < len(pins) - 1
+            else ""
+        )
+        pin_rows_xml.append(
+            f'        <g>\n'
+            f'          <text x="-122" y="{py + 13}" fill="{title_fg}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="11.4" font-weight="600">{pname}</text>\n'
+            f'          <text x="-122" y="{py + 27}" fill="{sub_fg}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="9.2">{pdesc}</text>\n'
+            f'          <text x="122" y="{py + 18}" fill="{accent}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" text-anchor="end">{pstars}★</text>\n'
+            f'{line_xml}'
+            f'        </g>'
+        )
+    pins_block = "\n".join(pin_rows_xml)
+
+    # Back face: up to 5 live top language pills cleanly wrapped into 2 rows
+    lang_names = [lang for lang, _ in langs[:5] if lang != "Other"] or ["Python", "TypeScript", "PHP", "JS", "C"]
+    lang_pills_xml: list[str] = []
+    rows: list[list[str]] = [[], []]
+    row_w = [0, 0]
+    for lname in lang_names[:5]:
+        pw = max(44, len(lname) * 6.5 + 18)
+        target_row = 0 if (row_w[0] + pw + (6 if rows[0] else 0)) <= 240 else 1
+        rows[target_row].append(lname)
+        row_w[target_row] += pw + (6 if len(rows[target_row]) > 1 else 0)
+
+    for r_idx, r_items in enumerate(rows):
+        if not r_items:
+            continue
+        cur_x = -row_w[r_idx] / 2.0
+        ry = 264 + r_idx * 30
+        for lname in r_items:
+            pw = max(44, len(lname) * 6.5 + 18)
+            esc_l = html.escape(lname, quote=True)
+            lang_pills_xml.append(
+                f'        <rect x="{cur_x:.1f}" y="{ry}" width="{pw:.1f}" height="22" rx="11" '
+                f'fill="{pill_bg}" stroke="{pill_stroke}" stroke-width="0.9"/>\n'
+                f'        <text x="{cur_x + pw / 2.0:.1f}" y="{ry + 14.4}" fill="{pill_fg}" '
+                f'font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" '
+                f'font-size="9.6" font-weight="500" text-anchor="middle">{esc_l}</text>'
+            )
+            cur_x += pw + 6
+    lang_pills_block = "\n".join(lang_pills_xml)
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="318" height="446" viewBox="0 0 318 446" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">{esc_name} — Holographic Developer Card</title>
+  <desc id="desc">Levitating holographic GitHub profile card with live stats, LV {lv}, top languages, and auto-flip front and back faces.</desc>
+  <style><![CDATA[
+    @keyframes cardFloat {{
+      0% {{ transform: translateY(0px); }}
+      100% {{ transform: translateY(-7px); }}
+    }}
+    @keyframes shadowPulse {{
+      0% {{ transform: scaleX(1); opacity: {shadow_op_a}; }}
+      100% {{ transform: scaleX(0.86); opacity: {shadow_op_b}; }}
+    }}
+    @keyframes holoSheen {{
+      0% {{ transform: translateX(-320px) skewX(-22deg); opacity: 0; }}
+      18% {{ opacity: 1; }}
+      65% {{ transform: translateX(340px) skewX(-22deg); opacity: 0.9; }}
+      75%, 100% {{ transform: translateX(340px) skewX(-22deg); opacity: 0; }}
+    }}
+    @keyframes flipFront {{
+      0%, 44% {{ transform: scaleX(1); opacity: 1; }}
+      47% {{ transform: scaleX(0.02); opacity: 0.25; }}
+      48%, 94% {{ transform: scaleX(0.02); opacity: 0; }}
+      97% {{ transform: scaleX(0.02); opacity: 0.25; }}
+      100% {{ transform: scaleX(1); opacity: 1; }}
+    }}
+    @keyframes flipBack {{
+      0%, 46% {{ transform: scaleX(0.02); opacity: 0; }}
+      48% {{ transform: scaleX(0.02); opacity: 0.25; }}
+      51%, 91% {{ transform: scaleX(1); opacity: 1; }}
+      94% {{ transform: scaleX(0.02); opacity: 0.25; }}
+      96%, 100% {{ transform: scaleX(0.02); opacity: 0; }}
+    }}
+    .card-float {{
+      animation: cardFloat 4s ease-in-out infinite alternate;
+    }}
+    .card-shadow {{
+      animation: shadowPulse 4s ease-in-out infinite alternate;
+    }}
+    .holo-sheen {{
+      animation: holoSheen 6s ease-in-out infinite;
+    }}
+    .face-front {{
+      transform-origin: 0px 205px;
+      animation: flipFront 14s ease-in-out infinite;
+    }}
+    .face-back {{
+      transform-origin: 0px 205px;
+      animation: flipBack 14s ease-in-out infinite;
+    }}
+    @media (prefers-reduced-motion: reduce) {{
+      .card-float, .card-shadow, .holo-sheen, .face-front, .face-back {{
+        animation: none !important;
+      }}
+      .face-front {{
+        transform: none !important;
+        opacity: 1 !important;
+      }}
+      .face-back, .holo-sheen {{
+        opacity: 0 !important;
+      }}
+    }}
+  ]]></style>
+  <defs>
+    <linearGradient id="foil-{theme}" x1="-143" y1="0" x2="143" y2="410" gradientUnits="userSpaceOnUse">
+      {foil_stops}
+    </linearGradient>
+    <linearGradient id="card-surf-{theme}" x1="-138" y1="5" x2="138" y2="405" gradientUnits="userSpaceOnUse">
+      {bg_stops}
+    </linearGradient>
+    <linearGradient id="holo-stripe-{theme}" x1="0" y1="0" x2="110" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{sheen_color}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{sheen_color}" stop-opacity="{sheen_op}"/>
+      <stop offset="100%" stop-color="{sheen_color}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="av-gloss-{theme}" x1="-122" y1="44" x2="122" y2="198" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+    <clipPath id="inner-clip-{theme}">
+      <rect x="-138" y="5" width="276" height="400" rx="13"/>
+    </clipPath>
+    <clipPath id="av-clip-{theme}">
+      <rect x="-122" y="44" width="244" height="154" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <!-- Synced Floor Shadow -->
+  <g transform="translate(149, 434)">
+    <ellipse class="card-shadow" cx="0" cy="0" rx="108" ry="6.5" fill="{shadow_col}"/>
+  </g>
+
+  <!-- Levitating Card Wrapper -->
+  <g class="card-float">
+    <g transform="translate(149, 12)">
+
+      <!-- FRONT FACE -->
+      <g class="face-front">
+        <rect x="-140.25" y="2.75" width="280.5" height="404.5" rx="16.5" fill="url(#card-surf-{theme})" stroke="url(#foil-{theme})" stroke-width="5.5"/>
+        <g clip-path="url(#inner-clip-{theme})">
+          <!-- Subtle iridescent holo diagonal bands -->
+          <polygon points="-140,80 140,-20 140,70 -140,170" fill="{holo_a}" fill-opacity="{holo_op}"/>
+          <polygon points="-140,220 140,120 140,220 -140,320" fill="{holo_b}" fill-opacity="{holo_op}"/>
+          <!-- Animated diagonal holo sheen -->
+          <rect class="holo-sheen" x="-55" y="-20" width="110" height="450" fill="url(#holo-stripe-{theme})"/>
+        </g>
+
+        <!-- Header -->
+        <text x="-122" y="32" fill="{title_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" letter-spacing="-0.2">{esc_name}</text>
+        <text x="122" y="31.5" fill="{accent}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" text-anchor="end">LV {lv}</text>
+
+        <!-- Portrait -->
+{portrait_xml}
+        <rect x="-122" y="44" width="244" height="154" rx="10" fill="url(#av-gloss-{theme})" stroke="{av_border}" stroke-opacity="{av_bop}" stroke-width="1.2"/>
+
+        <!-- Domain & Followers Strip -->
+        <rect x="-122" y="210" width="118" height="20" rx="10" fill="{accent_bg}" fill-opacity="{accent_bop}" stroke="{accent}" stroke-opacity="{accent_sop}" stroke-width="0.9"/>
+        <text x="-63" y="223.2" fill="{accent}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" letter-spacing="0.4" text-anchor="middle">AI · IOT · FULL-STACK</text>
+        <text x="122" y="223.2" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" font-weight="600" text-anchor="end">{followers} FOLLOWERS</text>
+
+        <!-- Top 3 Pinned Repos -->
+{pins_block}
+
+        <!-- Footer -->
+        <line x1="-122" y1="378" x2="122" y2="378" stroke="{row_div}" stroke-width="0.9"/>
+        <text x="-122" y="393.5" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2">@{login}</text>
+        <text x="122" y="393.5" fill="{accent}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.6" font-weight="600" text-anchor="end">★ Builder · Turkey</text>
+      </g>
+
+      <!-- BACK FACE -->
+      <g class="face-back">
+        <rect x="-140.25" y="2.75" width="280.5" height="404.5" rx="16.5" fill="url(#card-surf-{theme})" stroke="url(#foil-{theme})" stroke-width="5.5"/>
+        <g clip-path="url(#inner-clip-{theme})">
+          <polygon points="-140,110 140,10 140,120 -140,220" fill="{holo_a}" fill-opacity="{holo_op}"/>
+          <polygon points="-140,250 140,150 140,260 -140,360" fill="{holo_b}" fill-opacity="{holo_op}"/>
+          <rect class="holo-sheen" x="-55" y="-20" width="110" height="450" fill="url(#holo-stripe-{theme})"/>
+        </g>
+
+        <!-- Header -->
+        <text x="-122" y="46" fill="{title_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="700" letter-spacing="-0.3">About Hilmi</text>
+        <text x="-122" y="66" fill="{sub_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">AI/ML · IoT · Full-Stack Developer</text>
+
+        <!-- 2x2 Glass Stat Grid -->
+        <g>
+          <rect x="-122" y="88" width="118" height="64" rx="10" fill="{stat_bg}" fill-opacity="{stat_bop}" stroke="{stat_stroke}" stroke-opacity="{stat_sop}" stroke-width="1"/>
+          <text x="-108" y="119" fill="{title_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">{contribs}</text>
+          <text x="-108" y="137" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" letter-spacing="0.6">CONTRIBUTIONS</text>
+
+          <rect x="4" y="88" width="118" height="64" rx="10" fill="{stat_bg}" fill-opacity="{stat_bop}" stroke="{stat_stroke}" stroke-opacity="{stat_sop}" stroke-width="1"/>
+          <text x="18" y="119" fill="{title_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">{stars}</text>
+          <text x="18" y="137" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" letter-spacing="0.6">STARS</text>
+
+          <rect x="-122" y="162" width="118" height="64" rx="10" fill="{stat_bg}" fill-opacity="{stat_bop}" stroke="{stat_stroke}" stroke-opacity="{stat_sop}" stroke-width="1"/>
+          <text x="-108" y="193" fill="{title_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">{repos_count}</text>
+          <text x="-108" y="211" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" letter-spacing="0.6">REPOS</text>
+
+          <rect x="4" y="162" width="118" height="64" rx="10" fill="{stat_bg}" fill-opacity="{stat_bop}" stroke="{stat_stroke}" stroke-opacity="{stat_sop}" stroke-width="1"/>
+          <text x="18" y="193" fill="{title_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">{followers}</text>
+          <text x="18" y="211" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" letter-spacing="0.6">FOLLOWERS</text>
+        </g>
+
+        <!-- Top Languages Label & Pills -->
+        <text x="0" y="250" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.6" letter-spacing="0.8" text-anchor="middle">TOP LANGUAGES</text>
+{lang_pills_block}
+
+        <!-- Bottom CTA Pill -->
+        <rect x="-122" y="346" width="244" height="36" rx="18" fill="{cta_bg}"/>
+        <text x="0" y="368.5" fill="{cta_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700" text-anchor="middle">hilmicanurlu.com.tr</text>
+      </g>
+
+    </g>
+  </g>
+</svg>
+'''
+
+
+def build_live_bento_svg(
     langs: list[tuple[str, float]],
     source_label: str,
     items: list[dict],
@@ -240,7 +732,6 @@ def build_svg(
     lang_colors = LANG_COLORS_DARK if is_dark else LANG_COLORS_LIGHT
     accent_map = ACCENT_MAP_DARK if is_dark else ACCENT_MAP_LIGHT
 
-    # Donut gauge wheel geometry (cx=86, cy=148, r=46, sw=13)
     cx, cy, r, sw = 86, 148, 46, 13
     circ = 2.0 * math.pi * r
     gap = 2.6 if len(langs) > 1 else 0.0
@@ -286,7 +777,6 @@ def build_svg(
         center_pct_text = f"{dom_pct:.1f}%"
         center_lang_text = html.escape(truncate(dom_lang, 12), quote=True)
 
-        # 10x10 Pixel Waffle Matrix (1 square = 1%) at x=160, y=104
         square_colors: list[str] = []
         for lang, count in apportion_100(langs):
             c = lang_colors.get(lang, lang_colors["Other"])
@@ -295,7 +785,7 @@ def build_svg(
 
         for sq_idx, sq_color in enumerate(square_colors):
             col = sq_idx // 10
-            row = 9 - (sq_idx % 10)  # stack bottom-to-top per column
+            row = 9 - (sq_idx % 10)
             sx = 160 + col * 8.5
             sy = 104 + row * 8.5
             w_delay = (col + (9 - row)) * 0.045
@@ -304,7 +794,6 @@ def build_svg(
                 f'fill="{sq_color}" style="animation-delay:{w_delay:.2f}s"/>'
             )
 
-        # Right-side Legend (x=256..394, bar_w=138)
         n = min(len(langs), 6)
         step = 31
         start_y = 64 if n == 6 else 70
@@ -344,7 +833,6 @@ def build_svg(
             f'    <text x="256" y="148" fill="{muted}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="11.5">No language data found.</text>'
         )
 
-    # Right card: 05 · CURRENTLY WORKING ON (20 segmented LED blocks per project)
     items_xml: list[str] = []
     shown_items = items[:3]
     led_count = 20
@@ -486,9 +974,9 @@ def build_svg(
     </clipPath>
   </defs>
 
-  <!-- LEFT CARD: 04 · TOP LANGUAGES -->
+  <!-- LEFT CARD: 02 · TOP LANGUAGES -->
   <rect x="0.5" y="0.5" width="416" height="263" rx="14" fill="url(#live-bg-l-{theme})" stroke="{border}" stroke-width="1"/>
-  <text x="24" y="30" fill="{h1_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">04 · TOP LANGUAGES</text>
+  <text x="24" y="30" fill="{h1_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">02 · TOP LANGUAGES</text>
   <text x="392" y="29.5" fill="{muted}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" letter-spacing="0.6" text-anchor="end">{esc_source}</text>
   <line x1="24" y1="42" x2="392" y2="42" stroke="{divider}" stroke-width="1"/>
   <g clip-path="url(#clip-l-div-{theme})">
@@ -513,9 +1001,9 @@ def build_svg(
 {legend_block}
   </g>
 
-  <!-- RIGHT CARD: 05 · CURRENTLY WORKING ON -->
+  <!-- RIGHT CARD: 03 · CURRENTLY WORKING ON -->
   <rect x="432.5" y="0.5" width="417" height="263" rx="14" fill="url(#live-bg-r-{theme})" stroke="{border}" stroke-width="1"/>
-  <text x="456" y="30" fill="{h2_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">05 · CURRENTLY WORKING ON</text>
+  <text x="456" y="30" fill="{h2_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">03 · CURRENTLY WORKING ON</text>
   <g transform="translate(774, 26)">
     <circle class="pulse-ring" cx="0" cy="0" r="3" fill="none" stroke="{live_dot}" stroke-width="1.2"/>
     <circle cx="0" cy="0" r="3" fill="{live_dot}"/>
@@ -532,7 +1020,7 @@ def build_svg(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate live Bento SVGs.")
+    parser = argparse.ArgumentParser(description="Generate live trading card and Bento SVGs.")
     parser.add_argument("--user", default="HilmiCanUrlu", help="GitHub username")
     parser.add_argument("--config", default="currently-working.json", help="Path to JSON config")
     parser.add_argument("--output-dir", default="dist", help="Output directory")
@@ -559,13 +1047,18 @@ def main() -> None:
     for lang, pct in langs:
         print(f"  - {lang}: {pct:.1f}%")
 
+    profile_data = fetch_profile_card_data(args.user, token, repos)
+
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     for theme in ("dark", "light"):
-        out_path = out_dir / f"live-bento-{theme}.svg"
-        svg = build_svg(langs, source_label, items, theme)
-        out_path.write_text(svg, encoding="utf-8")
-        print(f"Wrote {out_path} ({out_path.stat().st_size} bytes)")
+        bento_out = out_dir / f"live-bento-{theme}.svg"
+        bento_out.write_text(build_live_bento_svg(langs, source_label, items, theme), encoding="utf-8")
+        print(f"Wrote {bento_out} ({bento_out.stat().st_size} bytes)")
+
+        card_out = out_dir / f"card-{theme}.svg"
+        card_out.write_text(build_trading_card_svg(profile_data, langs, theme), encoding="utf-8")
+        print(f"Wrote {card_out} ({card_out.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":
