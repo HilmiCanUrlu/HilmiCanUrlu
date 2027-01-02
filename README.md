@@ -31,57 +31,29 @@
   <a href="https://github.com/HilmiCanUrlu/Comparing-Machine-Learning-Models-for-Credit-Approval-Prediction">Credit Approval ML</a>
 </p>
 
-<p>
-  <a href="https://hilmicanurlu.github.io" target="_blank">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-portfolio-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-portfolio-light.svg" />
-      <img alt="Portfolio — hilmicanurlu.github.io" src="./assets/btn-portfolio-dark.svg" width="196" />
-    </picture>
-  </a>&nbsp;
-  <a href="https://www.linkedin.com/in/hilmi-can-%C3%BCrl%C3%BC-307ba630a/" target="_blank">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg" />
-      <img alt="LinkedIn — Connect with me" src="./assets/btn-linkedin-dark.svg" width="196" />
-    </picture>
-  </a>
-  <br />
-  <a href="https://x.com/UrluCan" target="_blank">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-x-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-x-light.svg" />
-      <img alt="X (Twitter) — @UrluCan" src="./assets/btn-x-dark.svg" width="196" />
-    </picture>
-  </a>&nbsp;
-  <a href="mailto:hilmi.urlu07@gmail.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-email-light.svg" />
-      <img alt="Email — hilmi.urlu07@gmail.com" src="./assets/btn-email-dark.svg" width="196" />
-    </picture>
-  </a>
-</p>
-
 <br clear="both" />
 
 <div align="center">
+  <p>
+    <a href="https://hilmicanurlu.github.io" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-portfolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-portfolio-light.svg" /><img alt="Portfolio — hilmicanurlu.github.io" src="./assets/btn-portfolio-dark.svg" width="196" /></picture></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/hilmi-can-%C3%BCrl%C3%BC-307ba630a/" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg" /><img alt="LinkedIn — Connect with me" src="./assets/btn-linkedin-dark.svg" width="196" /></picture></a>&nbsp;&nbsp;<a href="https://x.com/UrluCan" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-x-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-x-light.svg" /><img alt="X (Twitter) — @UrluCan" src="./assets/btn-x-dark.svg" width="196" /></picture></a>&nbsp;&nbsp;<a href="mailto:hilmi.urlu07@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-email-light.svg" /><img alt="Email — hilmi.urlu07@gmail.com" src="./assets/btn-email-dark.svg" width="196" /></picture></a>
+  </p>
+
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/langs-wide-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/langs-wide-light.svg" />
-    <img alt="01 · Top GitHub Languages" src="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/langs-wide-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/cwo-companion-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/cwo-companion-light.svg" />
+    <img alt="01 · Currently Working On & 02 · Coding Companion" src="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/cwo-companion-dark.svg" width="100%" />
   </picture>
 
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-studio-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/stack-studio-light.svg" />
-    <img alt="02 · Core Tech Stack" src="./assets/stack-studio-dark.svg" width="100%" />
+    <img alt="03 · Core Tech Stack" src="./assets/stack-studio-dark.svg" width="100%" />
   </picture>
 
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/cwo-companion-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/cwo-companion-light.svg" />
-    <img alt="03 · Currently Working On & 04 · Coding Companion" src="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/cwo-companion-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/langs-wide-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/langs-wide-light.svg" />
+    <img alt="04 · Top GitHub Languages" src="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/langs-wide-dark.svg" width="100%" />
   </picture>
 
   <picture>

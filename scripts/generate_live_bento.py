@@ -6,7 +6,7 @@
        stats, LV badge, 3 pinned repos, hilmicanurlu.github.io CTA, and 10s
        per side (20s cycle) auto-flip.
   2. langs-wide-{dark,light}.svg:
-       Full-width 850x214 telemetry cluster (01 · TOP LANGUAGES):
+       Full-width 850x214 telemetry cluster (04 · TOP LANGUAGES):
          - Zone 1: Animated drawing Donut Gauge Wheel
          - Zone 2: 10x10 Pixel Waffle Matrix (1 square = 1%, diagonal wave)
          - Zone 3: 6-row horizontal 16-LED telemetry bars
@@ -900,7 +900,7 @@ def build_langs_wide_svg(
   </defs>
 
   <rect x="0.5" y="0.5" width="849" height="213" rx="14" fill="url(#lw-bg-{theme})" stroke="{border}" stroke-width="1"/>
-  <text x="24" y="30" fill="{h_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">01 · TOP LANGUAGES</text>
+  <text x="24" y="30" fill="{h_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">04 · TOP LANGUAGES</text>
   <text x="826" y="29.5" fill="{muted}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" letter-spacing="0.6" text-anchor="end">{esc_source}</text>
   <line x1="24" y1="42" x2="826" y2="42" stroke="{divider}" stroke-width="1"/>
   <g clip-path="url(#clip-lw-div-{theme})">
@@ -967,7 +967,7 @@ def build_cwo_companion_svg(
     shadow_op = "0.22" if is_dark else "0.2"
     spark_col = "#818CF8" if is_dark else "#4F46E5"
 
-    # Left card: 03 · CURRENTLY WORKING ON (x=0.5..534.5, inner width=486px)
+    # Left card: 01 · CURRENTLY WORKING ON (x=0.5..534.5, inner width=486px)
     items_xml: list[str] = []
     shown_items = items[:3]
     led_count = 24
@@ -1027,7 +1027,7 @@ def build_cwo_companion_svg(
         )
     items_block = "\n\n".join(items_xml)
 
-    # Right card: 04 · COMPANION (BIT-07)
+    # Right card: 02 · COMPANION (BIT-07)
     contribs = int(profile.get("contributions", 0))
     lv = int(profile.get("lv", max(1, contribs // 10)))
     xp_pct = 100 if (contribs > 0 and contribs % 10 == 0) else (contribs % 10) * 10
@@ -1145,9 +1145,9 @@ def build_cwo_companion_svg(
     <clipPath id="clip-cwo-r-{theme}"><rect x="572" y="40.5" width="256" height="3"/></clipPath>
   </defs>
 
-  <!-- LEFT CARD: 03 · CURRENTLY WORKING ON -->
+  <!-- LEFT CARD: 01 · CURRENTLY WORKING ON -->
   <rect x="0.5" y="0.5" width="534" height="263" rx="14" fill="url(#cwo-bg-l-{theme})" stroke="{border}" stroke-width="1"/>
-  <text x="24" y="30" fill="{h_cwo}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">03 · CURRENTLY WORKING ON</text>
+  <text x="24" y="30" fill="{h_cwo}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">01 · CURRENTLY WORKING ON</text>
   <g transform="translate(460, 26)">
     <circle class="pulse-ring" cx="0" cy="0" r="3" fill="none" stroke="{live_dot}" stroke-width="1.2"/>
     <circle cx="0" cy="0" r="3" fill="{live_dot}"/>
@@ -1160,9 +1160,9 @@ def build_cwo_companion_svg(
 
 {items_block}
 
-  <!-- RIGHT CARD: 04 · COMPANION (BIT-07) -->
+  <!-- RIGHT CARD: 02 · COMPANION (BIT-07) -->
   <rect x="550.5" y="0.5" width="299" height="263" rx="14" fill="url(#cwo-bg-r-{theme})" stroke="{border}" stroke-width="1"/>
-  <text x="572" y="30" fill="{h_pet}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">04 · COMPANION</text>
+  <text x="572" y="30" fill="{h_pet}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">02 · COMPANION</text>
   <g transform="translate(778, 26)">
     <circle class="pulse-ring" cx="0" cy="0" r="3" fill="none" stroke="{live_dot}" stroke-width="1.2"/>
     <circle cx="0" cy="0" r="3" fill="{live_dot}"/>

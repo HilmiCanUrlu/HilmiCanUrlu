@@ -34,7 +34,7 @@
   </defs>
 
   <rect x="0.5" y="0.5" width="849" height="191" rx="14" fill="url(#ss-bg-light)" stroke="#D0D7DE" stroke-width="1"/>
-  <text x="24" y="30" fill="#4F46E5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">02 · CORE TECH STACK</text>
+  <text x="24" y="30" fill="#4F46E5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">03 · CORE TECH STACK</text>
   <text x="826" y="29.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" letter-spacing="0.7" text-anchor="end">AI/ML · IOT · FULL-STACK</text>
   <line x1="24" y1="42" x2="826" y2="42" stroke="#E2E8F0" stroke-width="1"/>
   <g clip-path="url(#clip-ss-div-light)">
