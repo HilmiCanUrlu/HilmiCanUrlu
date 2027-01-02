@@ -21,6 +21,15 @@
 </ul>
 
 <p>
+  <strong>Featured:</strong>
+  <a href="https://github.com/HilmiCanUrlu/Mini-LMS-Backend-API-Development-Project">Mini LMS API</a> ·
+  <a href="https://github.com/HilmiCanUrlu/Real-time-IoT-Monitoring-with-Telegram-Alerts">Real-Time IoT</a> ·
+  <a href="https://github.com/HilmiCanUrlu/Breast_Cancer_Prediction_using_XGBoost">Breast Cancer XGBoost</a> ·
+  <a href="https://github.com/HilmiCanUrlu/Robot-Arm-Simulation-and-Forward-Kinematics-Application">Robot Arm Kinematics</a> ·
+  <a href="https://github.com/HilmiCanUrlu/Comparing-Machine-Learning-Models-for-Credit-Approval-Prediction">Credit Approval ML</a>
+</p>
+
+<p>
   <a href="https://www.hilmicanurlu.com.tr" target="_blank">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-portfolio-dark.svg" />
@@ -53,22 +62,6 @@
 </p>
 
 <br clear="both" />
-
-<details>
-  <summary><strong>↻ Flip Card</strong> — View Back (About Hilmi &amp; Live GitHub Stats)</summary>
-  <br />
-  <p align="left">
-    <a href="https://www.hilmicanurlu.com.tr" target="_blank">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/card-back-dark.svg" />
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/card-back-light.svg" />
-        <img width="308" alt="Hilmi Can Ürlü — Card Back (About & Live Stats)" src="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/card-back-dark.svg" />
-      </picture>
-    </a>
-  </p>
-</details>
-
-<br />
 
 <div align="center">
   <picture>
