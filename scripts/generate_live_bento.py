@@ -380,82 +380,93 @@ def pretty_pin_name(raw_name: str) -> str:
     return truncate(cleaned, 24)
 
 
-def build_trading_card_svg(profile: dict, langs: list[tuple[str, float]], theme: str) -> str:
+def build_trading_card_svg(
+    profile: dict,
+    langs: list[tuple[str, float]],
+    theme: str,
+    side: str = "front",
+) -> str:
     is_dark = theme == "dark"
 
     if is_dark:
         foil_stops = (
-            '<stop offset="0%" stop-color="#F7D774"/>'
-            '<stop offset="32%" stop-color="#C99124"/>'
-            '<stop offset="62%" stop-color="#FFF0B3"/>'
-            '<stop offset="100%" stop-color="#B87D14"/>'
+            '<stop offset="0%" stop-color="#38BDF8"/>'
+            '<stop offset="35%" stop-color="#6366F1"/>'
+            '<stop offset="68%" stop-color="#7DD3FC"/>'
+            '<stop offset="100%" stop-color="#4F46E5"/>'
         )
         bg_stops = (
-            '<stop offset="0%" stop-color="#1E1633"/>'
-            '<stop offset="50%" stop-color="#171A38"/>'
-            '<stop offset="100%" stop-color="#0E1428"/>'
+            '<stop offset="0%" stop-color="#0D1117"/>'
+            '<stop offset="52%" stop-color="#111827"/>'
+            '<stop offset="100%" stop-color="#0F172A"/>'
         )
-        holo_a, holo_b = "#6D28D9", "#0EA5E9"
-        holo_op = "0.18"
-        sheen_color = "#FFF8DC"
-        sheen_op = "0.18"
-        title_fg = "#F8FAFC"
-        sub_fg = "#94A3B8"
-        accent = "#F7D774"
-        accent_bg = "#F7D774"
-        accent_bop = "0.16"
-        accent_sop = "0.42"
-        row_div = "#312E59"
-        stat_bg = "#FFFFFF"
-        stat_bop = "0.06"
-        stat_stroke = "#FFFFFF"
-        stat_sop = "0.1"
-        pill_bg = "#1E293B"
-        pill_stroke = "#475569"
-        pill_fg = "#E2E8F0"
-        cta_bg = "#F8FAFC"
-        cta_fg = "#0F172A"
+        holo_a, holo_b = "#38BDF8", "#6366F1"
+        holo_op = "0.09"
+        sheen_color = "#E0F2FE"
+        sheen_op = "0.12"
+        title_fg = "#F0F6FC"
+        sub_fg = "#8B949E"
+        accent = "#38BDF8"
+        accent2 = "#818CF8"
+        emerald = "#34D399"
+        accent_bg = "#38BDF8"
+        accent_bop = "0.12"
+        accent_sop = "0.35"
+        row_div = "#21262D"
+        stat_bg = "#161B22"
+        stat_bop = "0.92"
+        stat_stroke = "#30363D"
+        stat_sop = "1"
+        pill_bg = "#161B22"
+        pill_stroke = "#30363D"
+        pill_fg = "#E6EDF3"
+        cta_bg = "#38BDF8"
+        cta_fg = "#0D1117"
         shadow_col = "#000000"
         shadow_op_a, shadow_op_b = "0.42", "0.22"
-        av_border = "#F7D774"
-        av_bop = "0.45"
+        av_border = "#38BDF8"
+        av_bop = "0.42"
+        bracket_col = "#38BDF8"
         mono_bg = "#111827"
     else:
         foil_stops = (
-            '<stop offset="0%" stop-color="#CBD5E1"/>'
-            '<stop offset="30%" stop-color="#3B82F6"/>'
-            '<stop offset="62%" stop-color="#E0E7FF"/>'
-            '<stop offset="100%" stop-color="#6366F1"/>'
+            '<stop offset="0%" stop-color="#93C5FD"/>'
+            '<stop offset="35%" stop-color="#2563EB"/>'
+            '<stop offset="68%" stop-color="#C7D2FE"/>'
+            '<stop offset="100%" stop-color="#4F46E5"/>'
         )
         bg_stops = (
             '<stop offset="0%" stop-color="#FFFFFF"/>'
-            '<stop offset="52%" stop-color="#F1F5FD"/>'
-            '<stop offset="100%" stop-color="#E8F0FE"/>'
+            '<stop offset="52%" stop-color="#F8FAFC"/>'
+            '<stop offset="100%" stop-color="#EFF6FF"/>'
         )
         holo_a, holo_b = "#60A5FA", "#818CF8"
-        holo_op = "0.14"
+        holo_op = "0.1"
         sheen_color = "#FFFFFF"
-        sheen_op = "0.52"
+        sheen_op = "0.48"
         title_fg = "#0F172A"
         sub_fg = "#475569"
         accent = "#2563EB"
+        accent2 = "#4F46E5"
+        emerald = "#059669"
         accent_bg = "#2563EB"
-        accent_bop = "0.1"
-        accent_sop = "0.28"
-        row_div = "#CBD5E1"
+        accent_bop = "0.09"
+        accent_sop = "0.26"
+        row_div = "#E2E8F0"
         stat_bg = "#FFFFFF"
-        stat_bop = "0.78"
+        stat_bop = "0.92"
         stat_stroke = "#CBD5E1"
-        stat_sop = "0.9"
-        pill_bg = "#FFFFFF"
+        stat_sop = "1"
+        pill_bg = "#F1F5F9"
         pill_stroke = "#CBD5E1"
         pill_fg = "#1E293B"
         cta_bg = "#0F172A"
         cta_fg = "#FFFFFF"
         shadow_col = "#334155"
-        shadow_op_a, shadow_op_b = "0.24", "0.12"
+        shadow_op_a, shadow_op_b = "0.22", "0.1"
         av_border = "#93C5FD"
         av_bop = "0.75"
+        bracket_col = "#2563EB"
         mono_bg = "#DBEAFE"
 
     esc_name = html.escape(truncate(str(profile.get("name", "Hilmi Can Ürlü")), 18), quote=True)
@@ -466,16 +477,23 @@ def build_trading_card_svg(profile: dict, langs: list[tuple[str, float]], theme:
     repos_count = int(profile.get("repos_count", 0))
     login = html.escape(str(profile.get("login", "HilmiCanUrlu")), quote=True)
 
-    # Portrait image or fallback monogram
+    # Portrait image with seamless studio #FFFFFF backdrop & full head visibility (xMidYMin meet)
     avatar_uri = profile.get("avatar_data_uri")
     if avatar_uri:
         portrait_xml = (
-            f'        <image href="{avatar_uri}" x="-122" y="44" width="244" height="154" '
-            f'preserveAspectRatio="xMidYMid slice" clip-path="url(#av-clip-{theme})"/>'
+            f'        <rect x="-122" y="44" width="244" height="156" rx="10" fill="#FFFFFF"/>\n'
+            f'        <image href="{avatar_uri}" x="-122" y="48" width="244" height="152" '
+            f'preserveAspectRatio="xMidYMin meet" clip-path="url(#av-clip-{theme})"/>\n'
+            f'        <g stroke="{bracket_col}" stroke-opacity="0.45" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" fill="none">\n'
+            f'          <path d="M-114 58V51H-107"/>\n'
+            f'          <path d="M107 51H114V58"/>\n'
+            f'          <path d="M-114 186V193H-107"/>\n'
+            f'          <path d="M107 193H114V186"/>\n'
+            f'        </g>'
         )
     else:
         portrait_xml = (
-            f'        <rect x="-122" y="44" width="244" height="154" rx="10" fill="{mono_bg}"/>\n'
+            f'        <rect x="-122" y="44" width="244" height="156" rx="10" fill="{mono_bg}"/>\n'
             f'        <text x="0" y="132" fill="{accent}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" '
             f'font-size="44" font-weight="700" text-anchor="middle">HC</text>'
         )
@@ -532,9 +550,83 @@ def build_trading_card_svg(profile: dict, langs: list[tuple[str, float]], theme:
             cur_x += pw + 6
     lang_pills_block = "\n".join(lang_pills_xml)
 
+    if side == "back":
+        card_body = f'''      <!-- BACK FACE -->
+      <rect x="-140.9" y="2.1" width="281.8" height="405.8" rx="16.5" fill="url(#card-surf-{theme})" stroke="url(#foil-{theme})" stroke-width="4.2"/>
+      <g clip-path="url(#inner-clip-{theme})">
+        <polygon points="-140,110 140,10 140,120 -140,220" fill="{holo_a}" fill-opacity="{holo_op}"/>
+        <polygon points="-140,250 140,150 140,260 -140,360" fill="{holo_b}" fill-opacity="{holo_op}"/>
+        <rect class="holo-sheen" x="-55" y="-20" width="110" height="450" fill="url(#holo-stripe-{theme})"/>
+      </g>
+
+      <!-- Header -->
+      <text x="-122" y="46" fill="{title_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="700" letter-spacing="-0.3">About Hilmi</text>
+      <text x="-122" y="66" fill="{sub_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">AI/ML · IoT · Full-Stack Developer</text>
+
+      <!-- 2x2 Bento Stat Grid -->
+      <g>
+        <rect x="-122" y="88" width="118" height="64" rx="10" fill="{stat_bg}" fill-opacity="{stat_bop}" stroke="{stat_stroke}" stroke-opacity="{stat_sop}" stroke-width="1"/>
+        <text x="-108" y="119" fill="{accent}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">{contribs}</text>
+        <text x="-108" y="137" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" letter-spacing="0.6">CONTRIBUTIONS</text>
+
+        <rect x="4" y="88" width="118" height="64" rx="10" fill="{stat_bg}" fill-opacity="{stat_bop}" stroke="{stat_stroke}" stroke-opacity="{stat_sop}" stroke-width="1"/>
+        <text x="18" y="119" fill="{accent2}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">{stars}</text>
+        <text x="18" y="137" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" letter-spacing="0.6">STARS</text>
+
+        <rect x="-122" y="162" width="118" height="64" rx="10" fill="{stat_bg}" fill-opacity="{stat_bop}" stroke="{stat_stroke}" stroke-opacity="{stat_sop}" stroke-width="1"/>
+        <text x="-108" y="193" fill="{emerald}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">{repos_count}</text>
+        <text x="-108" y="211" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" letter-spacing="0.6">REPOS</text>
+
+        <rect x="4" y="162" width="118" height="64" rx="10" fill="{stat_bg}" fill-opacity="{stat_bop}" stroke="{stat_stroke}" stroke-opacity="{stat_sop}" stroke-width="1"/>
+        <text x="18" y="193" fill="{title_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">{followers}</text>
+        <text x="18" y="211" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" letter-spacing="0.6">FOLLOWERS</text>
+      </g>
+
+      <!-- Top Languages Label & Pills -->
+      <text x="0" y="250" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.6" letter-spacing="0.8" text-anchor="middle">TOP LANGUAGES</text>
+{lang_pills_block}
+
+      <!-- Bottom CTA Pill -->
+      <rect x="-122" y="346" width="244" height="36" rx="18" fill="{cta_bg}"/>
+      <text x="0" y="368.5" fill="{cta_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700" text-anchor="middle">hilmicanurlu.com.tr</text>'''
+        card_desc = f"Back face of {esc_name}'s developer card with live GitHub stats and top languages."
+    else:
+        card_body = f'''      <!-- FRONT FACE -->
+      <rect x="-140.9" y="2.1" width="281.8" height="405.8" rx="16.5" fill="url(#card-surf-{theme})" stroke="url(#foil-{theme})" stroke-width="4.2"/>
+      <g clip-path="url(#inner-clip-{theme})">
+        <!-- Subtle iridescent holo diagonal bands -->
+        <polygon points="-140,80 140,-20 140,70 -140,170" fill="{holo_a}" fill-opacity="{holo_op}"/>
+        <polygon points="-140,220 140,120 140,220 -140,320" fill="{holo_b}" fill-opacity="{holo_op}"/>
+        <!-- Animated diagonal holo sheen -->
+        <rect class="holo-sheen" x="-55" y="-20" width="110" height="450" fill="url(#holo-stripe-{theme})"/>
+      </g>
+
+      <!-- Header -->
+      <text x="-122" y="32" fill="{title_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" letter-spacing="-0.2">{esc_name}</text>
+      <text x="122" y="31.5" fill="{accent}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" text-anchor="end">LV {lv}</text>
+
+      <!-- Portrait (seamless white backdrop + full head visible) -->
+{portrait_xml}
+      <rect x="-122" y="44" width="244" height="156" rx="10" stroke="{av_border}" stroke-opacity="{av_bop}" stroke-width="1.2"/>
+
+      <!-- Domain & Followers Strip -->
+      <rect x="-122" y="212" width="118" height="20" rx="10" fill="{accent_bg}" fill-opacity="{accent_bop}" stroke="{accent}" stroke-opacity="{accent_sop}" stroke-width="0.9"/>
+      <text x="-63" y="225.2" fill="{accent}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" letter-spacing="0.4" text-anchor="middle">AI · IOT · FULL-STACK</text>
+      <text x="122" y="225.2" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" font-weight="600" text-anchor="end">{followers} FOLLOWERS</text>
+
+      <!-- Top 3 Pinned Repos -->
+{pins_block}
+
+      <!-- Footer -->
+      <line x1="-122" y1="378" x2="122" y2="378" stroke="{row_div}" stroke-width="0.9"/>
+      <text x="-122" y="393.5" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2">@{login}</text>
+      <circle cx="15" cy="390" r="2.8" fill="{emerald}"/>
+      <text x="122" y="393.5" fill="{accent2}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.6" font-weight="600" text-anchor="end">★ Builder · Turkey</text>'''
+        card_desc = f"Levitating Bento-themed holographic GitHub profile card with live stats and LV {lv}."
+
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="318" height="446" viewBox="0 0 318 446" fill="none" role="img" aria-labelledby="title desc">
   <title id="title">{esc_name} — Holographic Developer Card</title>
-  <desc id="desc">Levitating holographic GitHub profile card with live stats, LV {lv}, top languages, and auto-flip front and back faces.</desc>
+  <desc id="desc">{card_desc}</desc>
   <style><![CDATA[
     @keyframes cardFloat {{
       0% {{ transform: translateY(0px); }}
@@ -550,20 +642,6 @@ def build_trading_card_svg(profile: dict, langs: list[tuple[str, float]], theme:
       65% {{ transform: translateX(340px) skewX(-22deg); opacity: 0.9; }}
       75%, 100% {{ transform: translateX(340px) skewX(-22deg); opacity: 0; }}
     }}
-    @keyframes flipFront {{
-      0%, 44% {{ transform: scaleX(1); opacity: 1; }}
-      47% {{ transform: scaleX(0.02); opacity: 0.25; }}
-      48%, 94% {{ transform: scaleX(0.02); opacity: 0; }}
-      97% {{ transform: scaleX(0.02); opacity: 0.25; }}
-      100% {{ transform: scaleX(1); opacity: 1; }}
-    }}
-    @keyframes flipBack {{
-      0%, 46% {{ transform: scaleX(0.02); opacity: 0; }}
-      48% {{ transform: scaleX(0.02); opacity: 0.25; }}
-      51%, 91% {{ transform: scaleX(1); opacity: 1; }}
-      94% {{ transform: scaleX(0.02); opacity: 0.25; }}
-      96%, 100% {{ transform: scaleX(0.02); opacity: 0; }}
-    }}
     .card-float {{
       animation: cardFloat 4s ease-in-out infinite alternate;
     }}
@@ -573,23 +651,11 @@ def build_trading_card_svg(profile: dict, langs: list[tuple[str, float]], theme:
     .holo-sheen {{
       animation: holoSheen 6s ease-in-out infinite;
     }}
-    .face-front {{
-      transform-origin: 0px 205px;
-      animation: flipFront 14s ease-in-out infinite;
-    }}
-    .face-back {{
-      transform-origin: 0px 205px;
-      animation: flipBack 14s ease-in-out infinite;
-    }}
     @media (prefers-reduced-motion: reduce) {{
-      .card-float, .card-shadow, .holo-sheen, .face-front, .face-back {{
+      .card-float, .card-shadow, .holo-sheen {{
         animation: none !important;
       }}
-      .face-front {{
-        transform: none !important;
-        opacity: 1 !important;
-      }}
-      .face-back, .holo-sheen {{
+      .holo-sheen {{
         opacity: 0 !important;
       }}
     }}
@@ -606,16 +672,11 @@ def build_trading_card_svg(profile: dict, langs: list[tuple[str, float]], theme:
       <stop offset="50%" stop-color="{sheen_color}" stop-opacity="{sheen_op}"/>
       <stop offset="100%" stop-color="{sheen_color}" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="av-gloss-{theme}" x1="-122" y1="44" x2="122" y2="198" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
-      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
-    </linearGradient>
     <clipPath id="inner-clip-{theme}">
       <rect x="-138" y="5" width="276" height="400" rx="13"/>
     </clipPath>
     <clipPath id="av-clip-{theme}">
-      <rect x="-122" y="44" width="244" height="154" rx="10"/>
+      <rect x="-122" y="44" width="244" height="156" rx="10"/>
     </clipPath>
   </defs>
 
@@ -627,81 +688,7 @@ def build_trading_card_svg(profile: dict, langs: list[tuple[str, float]], theme:
   <!-- Levitating Card Wrapper -->
   <g class="card-float">
     <g transform="translate(149, 12)">
-
-      <!-- FRONT FACE -->
-      <g class="face-front">
-        <rect x="-140.25" y="2.75" width="280.5" height="404.5" rx="16.5" fill="url(#card-surf-{theme})" stroke="url(#foil-{theme})" stroke-width="5.5"/>
-        <g clip-path="url(#inner-clip-{theme})">
-          <!-- Subtle iridescent holo diagonal bands -->
-          <polygon points="-140,80 140,-20 140,70 -140,170" fill="{holo_a}" fill-opacity="{holo_op}"/>
-          <polygon points="-140,220 140,120 140,220 -140,320" fill="{holo_b}" fill-opacity="{holo_op}"/>
-          <!-- Animated diagonal holo sheen -->
-          <rect class="holo-sheen" x="-55" y="-20" width="110" height="450" fill="url(#holo-stripe-{theme})"/>
-        </g>
-
-        <!-- Header -->
-        <text x="-122" y="32" fill="{title_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" letter-spacing="-0.2">{esc_name}</text>
-        <text x="122" y="31.5" fill="{accent}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" text-anchor="end">LV {lv}</text>
-
-        <!-- Portrait -->
-{portrait_xml}
-        <rect x="-122" y="44" width="244" height="154" rx="10" fill="url(#av-gloss-{theme})" stroke="{av_border}" stroke-opacity="{av_bop}" stroke-width="1.2"/>
-
-        <!-- Domain & Followers Strip -->
-        <rect x="-122" y="210" width="118" height="20" rx="10" fill="{accent_bg}" fill-opacity="{accent_bop}" stroke="{accent}" stroke-opacity="{accent_sop}" stroke-width="0.9"/>
-        <text x="-63" y="223.2" fill="{accent}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" letter-spacing="0.4" text-anchor="middle">AI · IOT · FULL-STACK</text>
-        <text x="122" y="223.2" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" font-weight="600" text-anchor="end">{followers} FOLLOWERS</text>
-
-        <!-- Top 3 Pinned Repos -->
-{pins_block}
-
-        <!-- Footer -->
-        <line x1="-122" y1="378" x2="122" y2="378" stroke="{row_div}" stroke-width="0.9"/>
-        <text x="-122" y="393.5" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2">@{login}</text>
-        <text x="122" y="393.5" fill="{accent}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.6" font-weight="600" text-anchor="end">★ Builder · Turkey</text>
-      </g>
-
-      <!-- BACK FACE -->
-      <g class="face-back">
-        <rect x="-140.25" y="2.75" width="280.5" height="404.5" rx="16.5" fill="url(#card-surf-{theme})" stroke="url(#foil-{theme})" stroke-width="5.5"/>
-        <g clip-path="url(#inner-clip-{theme})">
-          <polygon points="-140,110 140,10 140,120 -140,220" fill="{holo_a}" fill-opacity="{holo_op}"/>
-          <polygon points="-140,250 140,150 140,260 -140,360" fill="{holo_b}" fill-opacity="{holo_op}"/>
-          <rect class="holo-sheen" x="-55" y="-20" width="110" height="450" fill="url(#holo-stripe-{theme})"/>
-        </g>
-
-        <!-- Header -->
-        <text x="-122" y="46" fill="{title_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="700" letter-spacing="-0.3">About Hilmi</text>
-        <text x="-122" y="66" fill="{sub_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">AI/ML · IoT · Full-Stack Developer</text>
-
-        <!-- 2x2 Glass Stat Grid -->
-        <g>
-          <rect x="-122" y="88" width="118" height="64" rx="10" fill="{stat_bg}" fill-opacity="{stat_bop}" stroke="{stat_stroke}" stroke-opacity="{stat_sop}" stroke-width="1"/>
-          <text x="-108" y="119" fill="{title_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">{contribs}</text>
-          <text x="-108" y="137" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" letter-spacing="0.6">CONTRIBUTIONS</text>
-
-          <rect x="4" y="88" width="118" height="64" rx="10" fill="{stat_bg}" fill-opacity="{stat_bop}" stroke="{stat_stroke}" stroke-opacity="{stat_sop}" stroke-width="1"/>
-          <text x="18" y="119" fill="{title_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">{stars}</text>
-          <text x="18" y="137" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" letter-spacing="0.6">STARS</text>
-
-          <rect x="-122" y="162" width="118" height="64" rx="10" fill="{stat_bg}" fill-opacity="{stat_bop}" stroke="{stat_stroke}" stroke-opacity="{stat_sop}" stroke-width="1"/>
-          <text x="-108" y="193" fill="{title_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">{repos_count}</text>
-          <text x="-108" y="211" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" letter-spacing="0.6">REPOS</text>
-
-          <rect x="4" y="162" width="118" height="64" rx="10" fill="{stat_bg}" fill-opacity="{stat_bop}" stroke="{stat_stroke}" stroke-opacity="{stat_sop}" stroke-width="1"/>
-          <text x="18" y="193" fill="{title_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">{followers}</text>
-          <text x="18" y="211" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" letter-spacing="0.6">FOLLOWERS</text>
-        </g>
-
-        <!-- Top Languages Label & Pills -->
-        <text x="0" y="250" fill="{sub_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.6" letter-spacing="0.8" text-anchor="middle">TOP LANGUAGES</text>
-{lang_pills_block}
-
-        <!-- Bottom CTA Pill -->
-        <rect x="-122" y="346" width="244" height="36" rx="18" fill="{cta_bg}"/>
-        <text x="0" y="368.5" fill="{cta_fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700" text-anchor="middle">hilmicanurlu.com.tr</text>
-      </g>
-
+{card_body}
     </g>
   </g>
 </svg>
@@ -1057,8 +1044,12 @@ def main() -> None:
         print(f"Wrote {bento_out} ({bento_out.stat().st_size} bytes)")
 
         card_out = out_dir / f"card-{theme}.svg"
-        card_out.write_text(build_trading_card_svg(profile_data, langs, theme), encoding="utf-8")
+        card_out.write_text(build_trading_card_svg(profile_data, langs, theme, side="front"), encoding="utf-8")
         print(f"Wrote {card_out} ({card_out.stat().st_size} bytes)")
+
+        card_back_out = out_dir / f"card-back-{theme}.svg"
+        card_back_out.write_text(build_trading_card_svg(profile_data, langs, theme, side="back"), encoding="utf-8")
+        print(f"Wrote {card_back_out} ({card_back_out.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":
