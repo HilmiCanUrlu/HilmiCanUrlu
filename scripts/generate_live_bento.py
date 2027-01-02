@@ -59,6 +59,22 @@ LANG_COLORS_LIGHT = {
     "Other": "#64748B",
 }
 
+ACCENT_MAP_DARK = {
+    "cyan": ("#38BDF8", "#0284C7"),
+    "emerald": ("#34D399", "#059669"),
+    "indigo": ("#818CF8", "#4F46E5"),
+    "amber": ("#FBBF24", "#D97706"),
+    "rose": ("#FB7185", "#E11D48"),
+}
+
+ACCENT_MAP_LIGHT = {
+    "cyan": ("#0284C7", "#0369A1"),
+    "emerald": ("#059669", "#047857"),
+    "indigo": ("#4F46E5", "#4338CA"),
+    "amber": ("#D97706", "#B45309"),
+    "rose": ("#E11D48", "#BE123C"),
+}
+
 PIN_DISPLAY_NAMES = {
     "Comparing-Machine-Learning-Models-for-Credit-Approval-Prediction": "Credit Approval ML",
     "Robot-Arm-Simulation-and-Forward-Kinematics-Application": "Robot Arm Kinematics",
@@ -916,10 +932,333 @@ def build_langs_wide_svg(
 '''
 
 
+def build_cwo_companion_svg(
+    items: list[dict],
+    profile: dict,
+    langs: list[tuple[str, float]],
+    theme: str,
+) -> str:
+    is_dark = theme == "dark"
+    card_s0 = "#0D1117" if is_dark else "#FFFFFF"
+    card_s1 = "#111827" if is_dark else "#F8FAFC"
+    border = "#30363D" if is_dark else "#D0D7DE"
+    divider = "#21262D" if is_dark else "#E2E8F0"
+    track = "#161B22" if is_dark else "#E2E8F0"
+    title_fg = "#F0F6FC" if is_dark else "#0F172A"
+    sub_fg = "#8B949E" if is_dark else "#475569"
+    muted = "#8B949E" if is_dark else "#64748B"
+
+    h_cwo = "#34D399" if is_dark else "#059669"
+    h_pet = "#38BDF8" if is_dark else "#2563EB"
+    live_dot = "#3FB950" if is_dark else "#16A34A"
+    accent_map = ACCENT_MAP_DARK if is_dark else ACCENT_MAP_LIGHT
+
+    # Companion palette
+    bot_shell = "#1E293B" if is_dark else "#E2E8F0"
+    bot_shell_inner = "#334155" if is_dark else "#CBD5E1"
+    bot_stroke = "#38BDF8" if is_dark else "#2563EB"
+    visor_bg = "#070B14" if is_dark else "#0F172A"
+    eye_col = "#38BDF8"
+    core_col = "#818CF8" if is_dark else "#4F46E5"
+    ear_inner = "#38BDF8" if is_dark else "#2563EB"
+    bubble_bg = "#161B22" if is_dark else "#F1F5F9"
+    bubble_stroke = "#30363D" if is_dark else "#CBD5E1"
+    shadow_col = "#38BDF8" if is_dark else "#64748B"
+    shadow_op = "0.22" if is_dark else "0.2"
+    spark_col = "#818CF8" if is_dark else "#4F46E5"
+
+    # Left card: 03 · CURRENTLY WORKING ON (x=0.5..534.5, inner width=486px)
+    items_xml: list[str] = []
+    shown_items = items[:3]
+    led_count = 24
+    led_w = 17.5
+    led_gap = 2.8
+    led_h = 4.8
+
+    for idx, item in enumerate(shown_items):
+        iy = 56 + idx * 66
+        title = html.escape(truncate(str(item.get("title", "Project")), 36), quote=True)
+        repo = html.escape(truncate(str(item.get("repo", "")), 56), quote=True)
+        desc = html.escape(truncate(str(item.get("description", "")), 68), quote=True)
+        status = html.escape(str(item.get("status", "ACTIVE")).upper()[:12], quote=True)
+        accent_key = str(item.get("accent", "cyan")).lower()
+        acc_fg, acc_dim = accent_map.get(accent_key, accent_map["cyan"])
+        try:
+            progress = max(0, min(100, int(item.get("progress", 70))))
+        except (TypeError, ValueError):
+            progress = 70
+
+        filled_count = int(round((progress / 100.0) * led_count))
+        led_fill = acc_fg if is_dark else acc_dim
+        led_rects: list[str] = []
+        for b in range(led_count):
+            bx = b * (led_w + led_gap)
+            if b < filled_count:
+                l_delay = idx * 0.22 + b * 0.04
+                led_rects.append(
+                    f'      <rect class="led" x="{bx:.1f}" y="46.2" width="{led_w:.1f}" height="{led_h:.1f}" rx="1.5" '
+                    f'fill="{led_fill}" style="animation-delay:{l_delay:.2f}s"/>'
+                )
+            else:
+                led_rects.append(
+                    f'      <rect x="{bx:.1f}" y="46.2" width="{led_w:.1f}" height="{led_h:.1f}" rx="1.5" fill="{track}"/>'
+                )
+
+        pill_w = max(48, len(status) * 6 + 16)
+        pill_x = 484 - pill_w
+        pill_cx = pill_x + pill_w / 2.0
+        div_xml = (
+            f'    <line x1="0" y1="56.5" x2="484" y2="56.5" stroke="{divider}" stroke-width="1"/>\n'
+            if idx < len(shown_items) - 1
+            else ""
+        )
+        leds_block = "\n".join(led_rects)
+        items_xml.append(
+            f'  <g transform="translate(24, {iy})">\n'
+            f'    <circle cx="4.5" cy="9" r="3.2" fill="{acc_fg}"/>\n'
+            f'    <text x="15" y="13" fill="{title_fg}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="12.6" font-weight="600">{title}</text>\n'
+            f'    <rect x="{pill_x}" y="1" width="{pill_w}" height="16" rx="8" fill="{acc_fg}" fill-opacity="{"0.14" if is_dark else "0.1"}" stroke="{acc_fg}" stroke-opacity="{"0.35" if is_dark else "0.28"}" stroke-width="0.9"/>\n'
+            f'    <text x="{pill_cx:.1f}" y="12.2" fill="{acc_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.6" font-weight="600" letter-spacing="0.4" text-anchor="middle">{status}</text>\n'
+            f'    <text x="15" y="27.2" fill="{muted}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2">{repo}</text>\n'
+            f'    <text x="15" y="39.8" fill="{sub_fg}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="10.4">{desc}</text>\n'
+            f'    <g>\n{leds_block}\n    </g>\n'
+            f'{div_xml}'
+            f'  </g>'
+        )
+    items_block = "\n\n".join(items_xml)
+
+    # Right card: 04 · COMPANION (BIT-07)
+    contribs = int(profile.get("contributions", 0))
+    lv = int(profile.get("lv", max(1, contribs // 10)))
+    xp_pct = 100 if (contribs > 0 and contribs % 10 == 0) else (contribs % 10) * 10
+    top_lang = langs[0][0] if langs else "Python"
+    speech = html.escape(truncate(f"{contribs} commits · {top_lang} mode!", 32), quote=True)
+
+    xp_led_count = 16
+    xp_w = 13.5
+    xp_gap = 2.6
+    xp_filled = int(round((xp_pct / 100.0) * xp_led_count))
+    xp_leds: list[str] = []
+    for b in range(xp_led_count):
+        bx = 572 + b * (xp_w + xp_gap)
+        if b < xp_filled:
+            x_col = h_pet if b < 11 else core_col
+            xp_leds.append(
+                f'    <rect class="led" x="{bx:.1f}" y="234" width="{xp_w:.1f}" height="5.2" rx="1.5" '
+                f'fill="{x_col}" style="animation-delay:{b * 0.05:.2f}s"/>'
+            )
+        else:
+            xp_leds.append(
+                f'    <rect x="{bx:.1f}" y="234" width="{xp_w:.1f}" height="5.2" rx="1.5" fill="{track}"/>'
+            )
+    xp_leds_block = "\n".join(xp_leds)
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="850" height="264" viewBox="0 0 850 264" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Currently Working On and Coding Companion BIT-07</title>
+  <desc id="desc">Active projects with segmented LED progress bars alongside live animated pixel-art companion BIT-07.</desc>
+  <style><![CDATA[
+    @keyframes pulseRing {{
+      0% {{ transform: scale(1); opacity: 0.7; }}
+      75%, 100% {{ transform: scale(2.4); opacity: 0; }}
+    }}
+    @keyframes ledPulse {{
+      0% {{ opacity: 0.2; }}
+      12%, 86% {{ opacity: 1; }}
+      95%, 100% {{ opacity: 0.2; }}
+    }}
+    @keyframes cardSweep {{
+      0% {{ transform: translateX(-160px); opacity: 0; }}
+      10% {{ opacity: 1; }}
+      42% {{ transform: translateX(580px); opacity: 0.9; }}
+      52%, 100% {{ transform: translateX(580px); opacity: 0; }}
+    }}
+    @keyframes petFloat {{
+      0% {{ transform: translateY(0px); }}
+      100% {{ transform: translateY(-5px); }}
+    }}
+    @keyframes petShadow {{
+      0% {{ transform: scaleX(1); opacity: {shadow_op}; }}
+      100% {{ transform: scaleX(0.84); opacity: 0.09; }}
+    }}
+    @keyframes petBlink {{
+      0%, 88%, 94%, 100% {{ transform: scaleY(1); }}
+      91% {{ transform: scaleY(0.1); }}
+    }}
+    @keyframes petWave {{
+      0%, 100% {{ transform: rotate(0deg); }}
+      25% {{ transform: rotate(-16deg); }}
+      50% {{ transform: rotate(4deg); }}
+      75% {{ transform: rotate(-12deg); }}
+    }}
+    @keyframes orbPulse {{
+      0%, 100% {{ opacity: 0.6; }}
+      50% {{ opacity: 1; }}
+    }}
+    @keyframes sparkDrift {{
+      0% {{ transform: translateY(4px); opacity: 0; }}
+      35% {{ opacity: 0.9; }}
+      100% {{ transform: translateY(-10px); opacity: 0; }}
+    }}
+    .pulse-ring {{ animation: pulseRing 2.6s ease-out infinite; }}
+    .led {{ animation: ledPulse 8s ease-out infinite; }}
+    .card-sweep {{ animation: cardSweep 8s ease-in-out infinite; }}
+    .pet-float {{ animation: petFloat 3.2s ease-in-out infinite alternate; }}
+    .pet-shadow {{ animation: petShadow 3.2s ease-in-out infinite alternate; }}
+    .pet-eyes {{ transform-origin: 0px -6px; animation: petBlink 4.2s ease-in-out infinite; }}
+    .pet-paw {{ transform-origin: 18px 22px; animation: petWave 2.8s ease-in-out infinite; }}
+    .orb {{ animation: orbPulse 1.8s ease-in-out infinite; }}
+    .spark-1 {{ animation: sparkDrift 3.6s ease-in-out infinite; }}
+    .spark-2 {{ animation: sparkDrift 4.2s ease-in-out 1.1s infinite; }}
+    .spark-3 {{ animation: sparkDrift 3.8s ease-in-out 2.0s infinite; }}
+    @media (prefers-reduced-motion: reduce) {{
+      .pulse-ring, .led, .card-sweep, .pet-float, .pet-shadow, .pet-eyes, .pet-paw, .orb, .spark-1, .spark-2, .spark-3 {{
+        animation: none !important;
+      }}
+      .led {{ opacity: 1 !important; }}
+      .card-sweep, .spark-1, .spark-2, .spark-3 {{ opacity: 0 !important; }}
+    }}
+  ]]></style>
+  <defs>
+    <linearGradient id="cwo-bg-l-{theme}" x1="0" y1="0" x2="534" y2="264" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{card_s0}"/>
+      <stop offset="100%" stop-color="{card_s1}"/>
+    </linearGradient>
+    <linearGradient id="cwo-bg-r-{theme}" x1="550" y1="0" x2="850" y2="264" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{card_s0}"/>
+      <stop offset="100%" stop-color="{card_s1}"/>
+    </linearGradient>
+    <linearGradient id="cwo-sw-em-{theme}" x1="0" y1="0" x2="140" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{h_cwo}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{h_cwo}" stop-opacity="{"0.85" if is_dark else "0.55"}"/>
+      <stop offset="100%" stop-color="{h_cwo}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cwo-sw-cy-{theme}" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{h_pet}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{h_pet}" stop-opacity="{"0.85" if is_dark else "0.55"}"/>
+      <stop offset="100%" stop-color="{h_pet}" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="pet-glow-{theme}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{h_pet}" stop-opacity="{"0.16" if is_dark else "0.1"}"/>
+      <stop offset="100%" stop-color="{h_pet}" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip-cwo-l-{theme}"><rect x="24" y="40.5" width="484" height="3"/></clipPath>
+    <clipPath id="clip-cwo-r-{theme}"><rect x="572" y="40.5" width="256" height="3"/></clipPath>
+  </defs>
+
+  <!-- LEFT CARD: 03 · CURRENTLY WORKING ON -->
+  <rect x="0.5" y="0.5" width="534" height="263" rx="14" fill="url(#cwo-bg-l-{theme})" stroke="{border}" stroke-width="1"/>
+  <text x="24" y="30" fill="{h_cwo}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">03 · CURRENTLY WORKING ON</text>
+  <g transform="translate(460, 26)">
+    <circle class="pulse-ring" cx="0" cy="0" r="3" fill="none" stroke="{live_dot}" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="3" fill="{live_dot}"/>
+  </g>
+  <text x="469" y="29.5" fill="{muted}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" letter-spacing="0.6">ACTIVE</text>
+  <line x1="24" y1="42" x2="508" y2="42" stroke="{divider}" stroke-width="1"/>
+  <g clip-path="url(#clip-cwo-l-{theme})">
+    <rect class="card-sweep" x="24" y="41" width="140" height="2" fill="url(#cwo-sw-em-{theme})"/>
+  </g>
+
+{items_block}
+
+  <!-- RIGHT CARD: 04 · COMPANION (BIT-07) -->
+  <rect x="550.5" y="0.5" width="299" height="263" rx="14" fill="url(#cwo-bg-r-{theme})" stroke="{border}" stroke-width="1"/>
+  <text x="572" y="30" fill="{h_pet}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">04 · COMPANION</text>
+  <g transform="translate(778, 26)">
+    <circle class="pulse-ring" cx="0" cy="0" r="3" fill="none" stroke="{live_dot}" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="3" fill="{live_dot}"/>
+  </g>
+  <text x="787" y="29.5" fill="{muted}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" letter-spacing="0.6">ONLINE</text>
+  <line x1="572" y1="42" x2="828" y2="42" stroke="{divider}" stroke-width="1"/>
+  <g clip-path="url(#clip-cwo-r-{theme})">
+    <rect class="card-sweep" x="572" y="41" width="120" height="2" fill="url(#cwo-sw-cy-{theme})" style="animation-delay:0.9s"/>
+  </g>
+
+  <!-- Live Dynamic Speech Bubble -->
+  <rect x="580" y="52" width="240" height="24" rx="12" fill="{bubble_bg}" stroke="{bubble_stroke}" stroke-width="1"/>
+  <polygon points="695,75.5 705,75.5 700,82" fill="{bubble_bg}" stroke="{bubble_stroke}" stroke-width="1" stroke-linejoin="round"/>
+  <rect x="694" y="73.5" width="12" height="3" fill="{bubble_bg}"/>
+  <text x="700" y="67.5" fill="{title_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" text-anchor="middle">{speech}</text>
+
+  <!-- Ambient Halo & Synced Shadow -->
+  <ellipse cx="700" cy="134" rx="56" ry="44" fill="url(#pet-glow-{theme})"/>
+  <g transform="translate(700, 180)">
+    <ellipse class="pet-shadow" cx="0" cy="0" rx="26" ry="4" fill="{shadow_col}"/>
+  </g>
+
+  <!-- Floating Pixel Sparkles -->
+  <text class="spark-1" x="644" y="122" fill="{h_pet}" font-size="11" font-family="ui-monospace, monospace">✦</text>
+  <text class="spark-2" x="748" y="114" fill="{spark_col}" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">&lt;/&gt;</text>
+  <rect class="spark-3" x="746" y="152" width="4" height="4" rx="1" fill="{h_cwo}"/>
+
+  <!-- BIT-07 Pixel-Art Cyber-Cat/Bot Companion -->
+  <g class="pet-float">
+    <g transform="translate(700, 130)">
+      <!-- Antenna -->
+      <line x1="0" y1="-24" x2="0" y2="-34" stroke="{bot_stroke}" stroke-width="2" stroke-linecap="round"/>
+      <circle class="orb" cx="0" cy="-36.5" r="4.8" fill="{h_cwo}" fill-opacity="0.28"/>
+      <circle class="orb" cx="0" cy="-36.5" r="2.8" fill="{live_dot}"/>
+
+      <!-- Twin Cyber Cat-Ears -->
+      <polygon points="-24,-21 -19,-36 -8,-23" fill="{bot_shell}" stroke="{bot_stroke}" stroke-width="1.4" stroke-linejoin="round"/>
+      <polygon points="-20,-22 -18,-30 -12,-23" fill="{ear_inner}" fill-opacity="0.75"/>
+      <polygon points="24,-21 19,-36 8,-23" fill="{bot_shell}" stroke="{bot_stroke}" stroke-width="1.4" stroke-linejoin="round"/>
+      <polygon points="20,-22 18,-30 12,-23" fill="{ear_inner}" fill-opacity="0.75"/>
+
+      <!-- Left & Right Tiny Legs -->
+      <rect x="-13" y="36" width="8" height="6" rx="2" fill="{bot_shell_inner}" stroke="{bot_stroke}" stroke-width="1"/>
+      <rect x="5" y="36" width="8" height="6" rx="2" fill="{bot_shell_inner}" stroke="{bot_stroke}" stroke-width="1"/>
+
+      <!-- Waving Right Cyber Paw -->
+      <g class="pet-paw">
+        <rect x="17" y="19" width="11" height="7" rx="3.5" fill="{bot_shell}" stroke="{bot_stroke}" stroke-width="1.2"/>
+        <circle cx="26" cy="22.5" r="2.2" fill="{eye_col}"/>
+      </g>
+      <!-- Left Resting Paw -->
+      <rect x="-26" y="21" width="9" height="7" rx="3.5" fill="{bot_shell}" stroke="{bot_stroke}" stroke-width="1.2"/>
+
+      <!-- Compact Body -->
+      <rect x="-18" y="15" width="36" height="22" rx="7" fill="{bot_shell}" stroke="{bot_stroke}" stroke-width="1.4"/>
+      <rect x="-6" y="21" width="12" height="10" rx="2.5" fill="{visor_bg}"/>
+      <rect class="orb" x="-3.5" y="23.5" width="7" height="5" rx="1.2" fill="{core_col}"/>
+
+      <!-- Head Chassis -->
+      <rect x="-27" y="-24" width="54" height="38" rx="9" fill="{bot_shell}" stroke="{bot_stroke}" stroke-width="1.6"/>
+      <rect x="-21" y="-18" width="42" height="26" rx="5" fill="{visor_bg}"/>
+
+      <!-- Blinking Glowing Cyan Visor Eyes -->
+      <g class="pet-eyes">
+        <rect x="-13" y="-11" width="7.5" height="9.5" rx="2.5" fill="{eye_col}"/>
+        <rect x="-11.5" y="-9.5" width="2.5" height="2.5" rx="0.8" fill="#FFFFFF" fill-opacity="0.9"/>
+        <rect x="5.5" y="-11" width="7.5" height="9.5" rx="2.5" fill="{eye_col}"/>
+        <rect x="7" y="-9.5" width="2.5" height="2.5" rx="0.8" fill="#FFFFFF" fill-opacity="0.9"/>
+      </g>
+
+      <!-- Tiny Pixel Smile & Cheek Sensors -->
+      <rect x="-4" y="2.5" width="8" height="2" rx="1" fill="{eye_col}" fill-opacity="0.85"/>
+      <rect x="-17" y="1.5" width="3.5" height="2.2" rx="1" fill="{core_col}" fill-opacity="0.7"/>
+      <rect x="13.5" y="1.5" width="3.5" height="2.2" rx="1" fill="{core_col}" fill-opacity="0.7"/>
+    </g>
+  </g>
+
+  <!-- Retro Companion HUD -->
+  <line x1="572" y1="190" x2="828" y2="190" stroke="{divider}" stroke-width="1"/>
+  <text x="572" y="208" fill="{title_fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2" font-weight="700" letter-spacing="0.4">BIT-07</text>
+  <text x="828" y="208" fill="{h_cwo}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" font-weight="600" letter-spacing="0.4" text-anchor="end">MOOD: FOCUSED</text>
+
+  <text x="572" y="226" fill="{muted}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9">LV {lv} → LV {lv + 1}</text>
+  <text x="828" y="226" fill="{h_pet}" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="600" text-anchor="end">{xp_pct}% XP</text>
+
+  <g>
+{xp_leds_block}
+  </g>
+</svg>
+'''
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate Bento Studio live SVGs.")
     parser.add_argument("--user", default="HilmiCanUrlu", help="GitHub username")
-    parser.add_argument("--config", default="currently-working.json", help="Accepted for workflow compatibility")
+    parser.add_argument("--config", default="currently-working.json", help="Path to JSON config")
     parser.add_argument("--avatar", default="assets/avatar-transparent.png", help="Optional local transparent avatar PNG")
     parser.add_argument("--output-dir", default="dist", help="Output directory")
     args = parser.parse_args()
@@ -927,6 +1266,15 @@ def main() -> None:
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or None
     if token == "":
         token = None
+
+    config_path = Path(args.config)
+    items: list[dict] = []
+    if config_path.exists():
+        cfg = json.loads(config_path.read_text(encoding="utf-8"))
+        if isinstance(cfg, dict) and isinstance(cfg.get("items"), list):
+            items = cfg["items"]
+    else:
+        print(f"Warning: config file not found: {config_path}", file=sys.stderr)
 
     repos, source_label = fetch_repos(args.user, token)
     print(f"Fetched {len(repos)} repos (source={source_label})")
@@ -953,6 +1301,10 @@ def main() -> None:
         card_out = out_dir / f"card-{theme}.svg"
         card_out.write_text(build_trading_card_svg(profile_data, langs, theme), encoding="utf-8")
         print(f"Wrote {card_out} ({card_out.stat().st_size} bytes)")
+
+        cwo_out = out_dir / f"cwo-companion-{theme}.svg"
+        cwo_out.write_text(build_cwo_companion_svg(items, profile_data, langs, theme), encoding="utf-8")
+        print(f"Wrote {cwo_out} ({cwo_out.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":

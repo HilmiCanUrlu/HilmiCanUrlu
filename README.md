@@ -77,4 +77,16 @@
     <source media="(prefers-color-scheme: light)" srcset="./assets/stack-studio-light.svg" />
     <img alt="02 · Core Tech Stack" src="./assets/stack-studio-dark.svg" width="100%" />
   </picture>
+
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/cwo-companion-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/cwo-companion-light.svg" />
+    <img alt="03 · Currently Working On & 04 · Coding Companion" src="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/cwo-companion-dark.svg" width="100%" />
+  </picture>
+
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/github-contribution-grid-snake.svg" />
+    <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/HilmiCanUrlu/HilmiCanUrlu/output/github-contribution-grid-snake-dark.svg" width="100%" />
+  </picture>
 </div>
